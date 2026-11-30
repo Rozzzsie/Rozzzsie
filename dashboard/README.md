@@ -14,6 +14,18 @@ Industry harness dashboards (LangSmith, Langfuse, DashChat) surface telemetry �
 
 ## Release notes
 
+### v3.23 — 2026-11-30 (three counts corrected)
+
+- **Renders `retros/2026-11-30-p34.yaml` by default.** It has fifteen findings, each with a status. The only code changes are the version and the default sidecar path.
+- **The window is 2026-11-23 to 2026-11-29.** The retrospective ran one day after its window closed, and nothing from 2026-11-30 is in its data. Rulings made that day appear only as this retrospective's actions. Ledger, backlog and enforcement figures come from the last commit inside the window.
+- **Stop-gate checks: 18, not 17.** An earlier cycle corrected eighteen to seventeen, and the next cycle repeated seventeen. A pattern that stops at a decimal point reads two labels as one and returns seventeen. Two cycles agreeing did not confirm the figure.
+- **Commit-time validators: 22 built, and 6 always run.** The same method gives twenty built for the prior cycle, which published twenty-one. The difference of one is unexplained. The other sixteen run only for certain kinds of files. The prior cycle published eighteen as always running, but that figure was not recounted, so **eighteen to six is not a trend**. No validator was found to have been turned off.
+- **Only counts are published for validators.** Their names refer to private files.
+- **The ritual dial reads 14 of 17.** Three steps are incomplete: propagation, candidate triage and the closing review. A step is incomplete when required work was skipped or deferred. Four other steps count as complete but had limited coverage: the output review, the learnings review, the session-log audit and the insights audit. A rule that required full coverage would give a lower figure.
+- **The instrument dial reads 1 of 5.** One wrong measurement was caught by a control, two by contradiction, one by review and one by the operator. A draft counted the two contradictions as controls, which would have shown 3 of 5. This was corrected before release.
+- ⚠️ **Dispatch figures from before p17 were not collected in the same way.** This cycle's dispatch note says so, but the dispatch card's code has not changed.
+- ⚠️ **There was no adversarial audit or external model review of this release.** It contains records and two changed values in the renderer.
+
 ### v3.22 — 2026-11-22 (two numbers reproduced, one confessed)
 
 - **Renders `retros/2026-11-22-p33.yaml` by default.** Seventeen findings, every one statused. Code change is two literals — the version string and the default sidecar path.

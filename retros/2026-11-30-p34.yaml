@@ -1,0 +1,383 @@
+retro_id: p34
+retro_date: '2026-11-30'
+prior_retro: p33
+schema_version: '1.1'
+window_start: '2026-11-23'
+window_end: '2026-11-29'
+trigger_source: session-start overdue flag
+interactive_mode: true
+meta_finding: >-
+  THREE PUBLISHED ENFORCEMENT COUNTS DID NOT SURVIVE BEING RECOUNTED, AND NO CHECK WAS REMOVED.
+  An earlier cycle corrected eighteen stop-gate checks down to seventeen. There were eighteen, and
+  the next cycle repeated seventeen. The count of commit-time validators was said to come with its
+  member list, but this cycle found no such list, and the count comes out one lower. The number that
+  run on every commit is much lower than published, because most run only when certain files are in
+  the commit. All three figures are corrected here as changes of method. The retrospective ran one
+  day after its window closed, so the ledger, backlog and enforcement figures come from the last
+  commit inside the window, and ledger ages are counted to its last day.
+findings:
+- id: p34-1
+  title: A published correction to the check count was itself wrong, and the next cycle repeated it
+  category: instrument-defect
+  evidence_count: 2
+  source_catchment: recounting the prior cycle's figure before measuring this one
+  recommendation: Match the whole label, decimals included. A pattern that stops at the decimal
+    point reads two different checks as one. Eighteen headers carry eighteen different labels in
+    all three cycles checked.
+  status: executed
+  execution_target_week: '2026-11-30'
+  target_surface: this sidecar, enforcement_coverage block
+  detail_ref: retro artifact section 2
+- id: p34-2
+  title: The validator count was published as having a member list, but no list could be found
+  category: irreproducible-figure
+  evidence_count: 2
+  source_catchment: comparing this cycle's list with the published claim
+  recommendation: Keep the full list in the private retrospective and publish only counts here.
+    The prior cycle's twenty-one comes out as twenty under this cycle's method, and the difference
+    of one is unexplained.
+  status: executed
+  execution_target_week: '2026-11-30'
+  target_surface: private retrospective, member list
+  detail_ref: retro artifact section 2
+- id: p34-3
+  title: Most commit-time validators run only when certain files are in the commit
+  category: enforcement-gap
+  evidence_count: 16
+  source_catchment: reading the condition around each validator call
+  recommendation: Count a validator as always running only when no condition on the commit's files
+    surrounds it. Six of twenty-two qualify. The prior cycle named three conditional validators,
+    and this cycle finds sixteen.
+  status: executed
+  execution_target_week: '2026-11-30'
+  target_surface: this sidecar, enforcement_coverage block
+  detail_ref: retro artifact section 2
+- id: p34-4
+  title: The first measurements ran past the end of the window
+  category: measurement-defect
+  evidence_count: 1
+  source_catchment: the operator's scope check
+  recommendation: When a retrospective runs late, fix the window's last day before measuring and
+    read changing files from the last commit inside it. The early totals were discarded and
+    measured again.
+  status: executed
+  execution_target_week: '2026-11-30'
+  target_surface: retrospective measurement
+  detail_ref: retro artifact section 2
+- id: p34-5
+  title: Whether destinations acted on the lessons sent to them was not judged
+  category: measurement-gap
+  evidence_count: 124
+  source_catchment: the capture records, counted by heading date
+  recommendation: Published as not done, on the operator's ruling, and the closing review counts
+    as incomplete. None of the one hundred and twenty-four copies carries a promotion or recurrence
+    field, but a missing field does not show that nothing was done.
+  status: carried-open
+  execution_target_week: null
+  target_surface: retrospective protocol, propagation step
+  detail_ref: retro artifact section 3
+- id: p34-6
+  title: A search for missed promotions failed its control, so its results are leads only
+  category: measurement-gap
+  evidence_count: 85
+  source_catchment: a known case the search should have found
+  recommendation: Promote nothing from this list. The strongest lead, comparing the intended files
+    with the number of files changed in the commit, is now on the ledger.
+  status: deferred
+  execution_target_week: null
+  target_surface: rule promotion review
+  detail_ref: retro artifact section 3
+- id: p34-7
+  title: Forty-one entries from the prior window's last day arrived after that cycle had closed
+  category: measurement-gap
+  evidence_count: 41
+  source_catchment: comparing the prior window at its close and afterwards
+  recommendation: Record the gap here, keep those entries out of this cycle and leave the prior
+    record as published, on the operator's ruling.
+  status: executed
+  execution_target_week: '2026-11-30'
+  target_surface: retrospective record
+  detail_ref: retro artifact section 3
+- id: p34-8
+  title: Three sessions' missed-marker counts were too low because another miss came later
+  category: measurement-gap
+  evidence_count: 3
+  source_catchment: comparing session records with the enforcement log
+  recommendation: Take the count as the last edit before the closing commit and say what time it
+    covers. Twenty-two of twenty-six comparisons matched. A fourth mismatch is one unexplained
+    turn, and no honesty gap was found.
+  status: deferred
+  execution_target_week: null
+  target_surface: session quality record
+  detail_ref: retro artifact section 4
+- id: p34-9
+  title: The value for defects that no check caught has now been used
+  category: release-condition-met
+  evidence_count: 1
+  source_catchment: the capture records, counted by value
+  recommendation: Review the open item that says this value has never been written. The bucket
+    shows three, but that is one original finding and two copies sent elsewhere.
+  status: carried-open
+  execution_target_week: null
+  target_surface: learning-capture protocol
+  detail_ref: retro artifact section 2
+- id: p34-10
+  title: The hook audit does not recognise either outcome that one working hook records
+  category: instrument-blindness
+  evidence_count: 364
+  source_catchment: the weekly hook audit, compared with the hook's own records
+  recommendation: Teach the audit both outcomes. All of this hook's records, one hundred and
+    eighty-two of each outcome, count as other, so the audit flags it as silent. An existing item
+    covers this.
+  status: carried-open
+  execution_target_week: null
+  target_surface: hook fire-rate audit
+  detail_ref: retro artifact, hook health
+- id: p34-11
+  title: Seven consultant runs left no receipts, so their quality measures have no data
+  category: measurement-gap
+  evidence_count: 7
+  source_catchment: dispatches and capture records compared with receipts
+  recommendation: Keep the existing item open. There are seven capture records, but they were not
+    matched to the dispatches one by one, and six measures could not be calculated.
+  status: carried-open
+  execution_target_week: null
+  target_surface: consultant receipts
+  detail_ref: retro artifact section 4
+- id: p34-12
+  title: Checking how an open item will display takes several separate steps
+  category: class-recurrence
+  evidence_count: 7
+  source_catchment: learning-agent proposal
+  recommendation: Build one command that shows how an item will display. The operator has ruled on
+    the proposal. It is filed but not built.
+  status: approved-queued
+  execution_target_week: null
+  target_surface: open-items tooling
+  detail_ref: retro artifact section 7
+- id: p34-13
+  title: Unquoted wildcards in command options can stop a search before it runs
+  category: class-recurrence
+  evidence_count: 4
+  source_catchment: learning-agent proposal
+  recommendation: Add the guard the operator accepted once the separate hold on this work is
+    lifted. Accepting the proposal did not lift that hold.
+  status: approved-queued
+  execution_target_week: null
+  target_surface: command guard
+  blocked_by: a separate hold that only the operator can lift
+  detail_ref: retro artifact section 7
+- id: p34-14
+  title: Lessons are sometimes recorded as new without checking for earlier ones
+  category: class-recurrence
+  evidence_count: 5
+  source_catchment: learning-agent proposal
+  recommendation: Add a search for earlier records to the learning-capture steps. The operator
+    accepted it. It is filed but not built.
+  status: approved-queued
+  execution_target_week: null
+  target_surface: learning-capture protocol
+  detail_ref: retro artifact section 7
+- id: p34-15
+  title: Ten recurrence labels were used at least three times, and spelling splits some of them
+  category: schema-gap
+  evidence_count: 10
+  source_catchment: the capture records' recurrence field
+  recommendation: Add no new rules from these counts, on the operator's ruling. An existing item
+    covers the spelling problem. Repeated labels are not proof of one shared cause.
+  status: carried-open
+  execution_target_week: null
+  target_surface: recurrence field
+  detail_ref: retro artifact section 3
+proposal_backlog:
+  authored_this_cycle: 3
+  deferred_this_cycle: 13
+  notes: The learning agent counted sixteen patterns, made three proposals and deferred thirteen.
+    The operator ruled on all three proposals. Each is filed and none is built. One is also blocked
+    by a separate hold. The learning agent ran for this retrospective after the window had closed,
+    on evidence from inside it.
+hook_health:
+  silent_hooks_observed: 2
+  absent_hooks_observed: 1
+  audit_instrument_defects_found: 1
+  enforcement_flips_verified_this_cycle: 0
+  notes: These are the audit's flags, not confirmed failures. One flagged hook records two outcomes
+    the audit does not recognise, which is the one audit defect counted here. The other, which
+    checks subagent returns, has one hundred and fifty-three raw errors. All were matched to context
+    compaction, which an existing item covers. The absent hook runs when a retrospective closes, so
+    it had no reason to run in this window. The audit read a log cut to the window in local time,
+    which is a change from the documented command. The close tool's skipped runs fell from sixteen
+    to two, but that is not evidence of improvement. The prior cycle's fifty-two runs do not match
+    this cycle's recount of forty-eight, and the difference is unexplained. The response-marker hook
+    graded three hundred of seven hundred and two turns, or 42.7 percent. The prior cycle graded
+    three hundred and sixty-six of eight hundred and seventy-seven, or 41.7 percent. The rest were
+    not graded.
+discipline_metrics:
+  ritual_steps_defined: 17
+  ritual_steps_completed: 14
+  notes: >-
+    Seventeen steps are defined. The protocol's own list says sixteen because it leaves out the fold
+    step, and an existing item covers that. Fourteen were completed. Three were not. In propagation,
+    promotions were deferred. In candidate triage, two of the required searches for release
+    conditions were not finished. In the closing review, whether destinations acted on the entries
+    sent to them was not judged. A step counts as incomplete when required work was skipped or
+    deferred. Work that ran with limited coverage counts as complete. That applies to the output
+    review, the learnings review, the session-log audit and the insights audit. A rule that
+    required full coverage would give a lower figure. The review of the week's work ran as its own
+    step this cycle.
+    Seventy-three files were added, twenty-one of them in deliverable folders. Twelve of those were
+    listed for review. Two were read with long lines cut, ten were searched by keyword, and one of
+    those ten was also read in part. Changed files, private-track work and most internal documents
+    in full were not reviewed. Marker figures count graded turns on UTC dates: thirty-seven missed
+    of three hundred and twenty-three. By local date, it is thirty-four of three hundred. The two
+    sets overlap and must not be added. The four hundred and sixty-one blocking fires are hook
+    fires, not missed turns, because one turn can be checked many times. Three quality records were
+    sampled. None failed, but one claim could not be checked, so no pass count is published. Monthly
+    housekeeping was not due. The records reviewed say the last pass ran on 2026-11-01, but that
+    cycle's own record was not opened.
+  monthly_subritual_due: false
+  monthly_subritual_completed: null
+  quality_gate_traces_sampled: null
+  quality_gate_traces_passing: null
+  response_marker_missed_turns: 37
+  response_marker_graded_turns: 323
+  response_marker_blocking_fires: 461
+  response_marker_miss_rate: 0.11
+latency_observations:
+  source: .claude/session-start-latency.log
+  window_session_count: 189
+  median_first_tool_latency_sec: 17
+  p95_first_tool_latency_sec: 111
+  max_first_tool_latency_sec: 919
+  threshold_violations: 9
+fam_dispatch_distribution:
+  learning_agent: 0
+  adversarial_reviewer: 0
+  consultant: 7
+  external_validator: 24
+  notes: >-
+    These figures count agent calls and validator launches found in the main workspace's own session
+    records. They do not include sessions recorded elsewhere or work sent to a separate session, so
+    they do not show all delegated work. The external-validator figure is back after at least three
+    cycles of null, because the counter now looks for known launch routes. It counts launch
+    attempts, which can include retries and refused runs. Four were agent calls and twenty were
+    direct launches. Do not compare it with the earlier raw counts. External-validator figures from
+    before cycle seventeen came from an older counter and are probably too high. They have not been
+    changed, so the series is not uniform across that cycle. The learning agent shows zero
+    because it ran after the window closed.
+defect_ledger:
+  open_total: 191
+  live: 188
+  parked: 3
+  age_under_7d: 28
+  age_7_to_29d: 54
+  age_30d_plus: 109
+  age_undated: 0
+  median_age_days: 71
+  max_age_days: 127
+  measured_at: '2026-11-29'
+  measured_from: the state file at the last commit inside the window, read with the startup card's
+    own functions
+  notes: Ages are counted to the last day of the window, so rows added later are not included. The
+    same script matches all nine of the prior cycle's ledger counts and ages when run on the commit
+    that recorded them, so the two cycles can be compared. Open rows rose from one hundred and
+    sixty-two to one hundred and ninety-one. Rows aged thirty days or more went from one hundred
+    and eleven to one hundred and nine. The median age fell from seventy-seven to seventy-one
+    days. The larger number of newer rows lowers the median, so that fall does not show that old
+    rows are being closed faster.
+improvement_backlog:
+  total: 410
+  open: 188
+  done: 210
+  parked: 12
+  open_ready: 136
+  open_decision_gated: 51
+  open_upstream_blocked: 1
+  notes: Measured at the last commit inside the window. The totals can be compared with the prior
+    cycle's three hundred and eighty-five, one hundred and seventy-five open and one hundred and
+    ninety-eight done. The three open groups cannot be compared with its published groups. Ready
+    comes from the backlog tool's own function. Decision-gated means any open item with a gate
+    written on it, whether or not it needs a decision. Upstream-blocked means an open item with no
+    gate that is not ready. By this method, the prior cycle had one hundred and twenty-four ready,
+    forty-nine gated and two blocked.
+enforcement_coverage:
+  arms_built: 22
+  arms_armed: 6
+  arms_with_written_exit_criteria: null
+  arms_with_falsifiable_exit: null
+  arms_declared_permanent: null
+  checks_enumerated: 18
+  checks_with_written_exit_criteria: null
+  checks_unit: distinct stop-gate numbered check labels
+  checks_unit_note: CORRECTION, NOT A NEW CHECK. The last two cycles published seventeen. The stop
+    gate had eighteen headers with eighteen different labels in both of those cycles and in this
+    one. A pattern that stops at a decimal point reads two labels as one and returns seventeen. Two
+    cycles agreeing did not confirm the figure. The earlier correction from eighteen to seventeen
+    is withdrawn.
+  arms_unit: distinct validator scripts run by the two commit-time hooks
+  arms_unit_note: 'CHANGE OF METHOD IN BOTH COLUMNS. No validator was found to have been turned
+    off. Built: twenty-two different scripts are run, up from twenty for the prior cycle by the same
+    method. Two were added in the window and none was removed. The prior cycle published twenty-one,
+    and the difference of one is unexplained. Armed: six run on every non-empty commit in the main
+    hook, unless an earlier check stops it first. The other sixteen run only when the commit
+    contains certain kinds of files. The prior cycle published eighteen because it counted only
+    three as conditional. Armed was not recounted for that cycle, so the fall from eighteen to six
+    is not a trend. Three of the six check only staged content, so they can run and find nothing to
+    check. One of the sixteen is also used by the second hook, under that hook''s own conditions.
+    The private retrospective lists all twenty-two by name.'
+  measured_at: '2026-11-29'
+  measured_from: the two commit-time hooks and the stop gate's check headers at the last commit
+    inside the window
+  notes: Two validators were added in the window, and no stop-gate check was added or removed.
+    Armed means that the script runs, not that it finds something to check. Exit criteria were not
+    measured and stay null.
+instrument_liveness:
+  silent_failures_observed: 5
+  caught_by_control: 1
+  caught_by_review: 1
+  caught_by_contradiction: 2
+  notes: 'Classified by hand. These are wrong or unreliable measurements found while preparing this
+    retrospective, some of them in earlier records. The groups add up to four of five because the
+    fifth was caught by the operator, and this block has no group for that. By control: the
+    missed-promotion search, which missed a known case. By contradiction: the check-label count and
+    the validator count, which did not match the published figures. By review:
+    the count of validators that always run, found by reading the conditions around each call. By
+    operator: early totals that ran past the window. None of the five showed up as an error.'
+detection_provenance:
+  caught_by_control: 1
+  caught_by_operator: 1
+  caught_by_accident: 0
+  instrumented_from: p18
+  status: measured
+  relation_to_detection_source_distribution: Same question, different population; read the two
+    together or neither. This block grades the findings in this retro in three buckets. The
+    distribution block grades capture entries across the window in its own buckets. The
+    vocabularies are not mapped, the denominators differ by construction, and the two will not sum.
+  notes: One finding was caught by a control, the missed-promotion search. The operator caught one,
+    the early totals that ran past the window. None was caught by accident. The other findings came
+    from comparisons, reviews and proposals, which this block does not grade. They include the
+    check-label and validator counts, which did not match published figures.
+detection_source_distribution:
+  source: the capture-format caught-by field, read from the learnings corpus
+  learnings_files_scanned: 20
+  entries_in_window: 312
+  entries_since_ship: 312
+  entries_pre_design: 0
+  entries_annotated: 312
+  entries_since_ship_annotated: 312
+  annotation_coverage: 1.0
+  annotation_coverage_basis: entries_since_ship
+  status: measured
+  gate: 38
+  deputy: 40
+  external: 3
+  self: 155
+  rosie: 10
+  contradiction: 63
+  nothing: 3
+  notes: Entries are counted by heading date. Of the three hundred and twelve, one hundred and
+    eighty-eight are originals and one hundred and twenty-four are copies sent to other places. A
+    finding and its copies can therefore be counted more than once, so these figures do not count
+    separate defects. The nothing bucket shows three, which is one original finding and two copies.
+    It means no check caught the defect. All entries have the field. The self bucket is the largest,
+    and it depends on each author's own judgement.
