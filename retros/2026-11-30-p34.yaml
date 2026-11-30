@@ -222,7 +222,8 @@ discipline_metrics:
     conditions were not finished. In the closing review, whether destinations acted on the entries
     sent to them was not judged. A step counts as incomplete when required work was skipped or
     deferred. Work that ran with limited coverage counts as complete. That applies to the output
-    review, the learnings review, the session-log audit and the insights audit. A rule that
+    review, the learnings review, the session-log audit, the insights audit and the quality-record
+    audit. A rule that
     required full coverage would give a lower figure. The review of the week's work ran as its own
     step this cycle.
     Seventy-three files were added, twenty-one of them in deliverable folders. Twelve of those were
@@ -232,13 +233,19 @@ discipline_metrics:
     of three hundred and twenty-three. By local date, it is thirty-four of three hundred. The two
     sets overlap and must not be added. The four hundred and sixty-one blocking fires are hook
     fires, not missed turns, because one turn can be checked many times. Three quality records were
-    sampled. None failed, but one claim could not be checked, so no pass count is published. Monthly
+    sampled and all three pass. This was corrected after publication. Both figures were first left
+    blank, although three records had been sampled, because one claim was unconfirmed. Long lines
+    had also been cut during the first reading. The same three records were then read in full, and
+    the claim was confirmed against a record outside the repository. Selected claims were checked
+    against commits and files, and no contradiction was found. Some figures describe the moment a
+    record was written and have changed since. Commands and test runs that left no saved record were
+    not run again, so a pass does not mean every claim was reproduced. Monthly
     housekeeping was not due. The records reviewed say the last pass ran on 2026-11-01, but that
     cycle's own record was not opened.
   monthly_subritual_due: false
   monthly_subritual_completed: null
-  quality_gate_traces_sampled: null
-  quality_gate_traces_passing: null
+  quality_gate_traces_sampled: 3
+  quality_gate_traces_passing: 3
   response_marker_missed_turns: 37
   response_marker_graded_turns: 323
   response_marker_blocking_fires: 461
@@ -256,6 +263,8 @@ fam_dispatch_distribution:
   consultant: 7
   external_validator: 24
   notes: >-
+    The learning agent shows 0 in this window. It ran for this retrospective on November 30, after
+    the window ended, and made three proposals.
     These figures count agent calls and validator launches found in the main workspace's own session
     records. They do not include sessions recorded elsewhere or work sent to a separate session, so
     they do not show all delegated work. The external-validator figure is back after at least three
@@ -263,8 +272,7 @@ fam_dispatch_distribution:
     attempts, which can include retries and refused runs. Four were agent calls and twenty were
     direct launches. Do not compare it with the earlier raw counts. External-validator figures from
     before cycle seventeen came from an older counter and are probably too high. They have not been
-    changed, so the series is not uniform across that cycle. The learning agent shows zero
-    because it ran after the window closed.
+    changed, so the series is not uniform across that cycle.
 defect_ledger:
   open_total: 191
   live: 188

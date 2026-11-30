@@ -6,7 +6,7 @@ For why CONTEXT lives in two surfaces (private narrative + public sanitized): se
 
 ---
 
-> **Retro cadence anchor — updated 2026-11-30 (P10 #34).** Cycle p34 published; window 2026-11-23 → 2026-11-29; dashboard v3.23 renders `retros/2026-11-30-p34.yaml` by default. Fifteen findings. The ritual dial reads 14 of 17. The incomplete steps are propagation, candidate triage and the closing review.
+> **Retro cadence anchor — updated 2026-11-30 (P10 #34).** Cycle p34 published; window 2026-11-23 → 2026-11-29; dashboard v3.23 renders `retros/2026-11-30-p34.yaml` by default. Fifteen findings. The quality dial reads 3 of 3, corrected the same day. The ritual dial reads 14 of 17. The incomplete steps are propagation, candidate triage and the closing review.
 
 ## Governance OS state (snapshot 2026-10-03)
 
