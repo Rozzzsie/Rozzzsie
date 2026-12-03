@@ -14,5 +14,12 @@
 
 .claude/focus-chain-counter
 .claude/pre-compact-snapshots/
+
+# Per-session quality trace. Written fresh by every session and never publishable:
+# it names the workspaces a session touched. It was tracked here by oversight from
+# 2026-07-27 until 2026-12-03, and the pre-commit guard could not catch it, because
+# that guard reads only the STAGED set and never re-scans what is already committed.
+# Ignored by PATH, not by name — the comment above explains why no name appears here.
+.claude/p3-trace.md
 __pycache__/
 .DS_Store

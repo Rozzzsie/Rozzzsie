@@ -61,7 +61,7 @@ Sumi v1.3 drift-scan invocation mode + MUTATION_TOOLS Conservative extension.
 **2026-05-10 — Public repo sync (Phase 3 sub-ships 1+2+3):**
 - Sub-ship 1 (governance): protocols rename 3.9.3 → 3.10.4 + symlink retarget + output-checklist §13–§20 sync.
 - Sub-ship 2 (narrative): CHANGELOG architectural-grain entries + CONTEXT v3.10.4 refresh + LEARNINGS §14 extension + Sumi catalyst-vs-domain entry + README v3.10 section.
-- Sub-ship 3 (security): personal-learnings/ confidentiality leak removed + .gitignore guard + retro-draft redaction.
+- Sub-ship 3 (security): a private workspace's confidentiality leak removed + .gitignore guard + retro-draft redaction. *(The workspace name on this line was itself redacted 2026-12-03 — it had survived here, published, since this retro was written.)*
 
 **2026-05-10 — Sumi public agent card:**
 - Placed in The Crew (sibling-shape to Codex P3B), NOT the Strategic Layer — corrected from initial draft anchored on "5th P3 enforcement layer" descriptor. This correction is itself a live instance of the layer-classification scope-conflation pattern (n=1 flagged at P10 §6c).
