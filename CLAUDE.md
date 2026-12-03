@@ -18,7 +18,7 @@ Then the agent presents a one-paragraph status brief and offers to dive into a n
 
 ## Response gate — hard checkpoint before every reply
 
-Hooks in `.claude/settings.json` fire automatically after file edits (`PostToolUse`), at session close (`Stop`), and at session start (`SessionStart`). They inject protocol reminders into your context.
+Hooks in `.claude/settings.json` fire automatically after file edits (`PostToolUse`), at session close (`Stop`), and at session start (`SessionStart`). They inject protocol reminders into your context. ⚠️ **That file is a project-scope *subset*: in the live workspace the governance hooks are registered at user scope, which is machine-level config and not publishable — so hooks named in this document that you cannot find in `settings.json` are registered there, not missing. [`hooks/README.md`](hooks/README.md) lists exactly which.**
 
 **When you see a hook reminder, this is a hard gate:**
 1. Execute the protocol(s) it references BEFORE responding to Rosie.

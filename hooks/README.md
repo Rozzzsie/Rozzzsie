@@ -6,6 +6,18 @@ The enforcement layer. These scripts are what make the protocols mechanical inst
 >
 > **One exception, corrected 2026-12-03:** `post-edit-reminder.sh` emitted a checkpoint bar reading `[checkpoint: P3 | P4 | P5]`. That is not a stale label a reader interprets — it is a template a reader *copies*, and the live field is `P6`, as `CLAUDE.md` states. The bar field and the two instructional labels in the same emitted string were corrected; nothing else in this directory was.
 
+## What is registered here, and what is not
+
+**`.claude/settings.json` in this repo is a project-scope *subset*, not the full registration — read it that way.** In the live workspace this repo mirrors, the governance hooks are registered at **user scope**, in `~/.claude/settings.json`. That file is machine-level configuration: it names absolute paths on one operator's machine and governs every project on it, so it is not publishable. The five hooks in the table below are the subset that is portable and self-contained enough to publish and to run from a clone.
+
+Three consequences a reader checking the config will hit, stated here so the absence does not read as an overclaim elsewhere:
+
+- `CLAUDE.md`'s protocol table names `PreCompact` and `UserPromptSubmit` against focus-chain discipline. Both are registered live, at user scope. Neither appears in this repo's `settings.json`, and there is no script for either here.
+- [`../agents/sumi/sumi.md`](../agents/sumi/sumi.md) names a `PostToolUse`-on-`Task` grading mode and a drift-scan mode on edits to the checklist. Both are registered live, at user scope. Neither appears here.
+- The two `check-*-private-paths.sh` guards in this directory are **git** hooks, not Claude Code hooks. They bind at the commit into this repo, which is the publication event, so they are installed as symlinks under `.git/hooks/` (`pre-commit` and `commit-msg`) rather than declared in `settings.json`. ⚠️ **Git does not clone `.git/hooks/`, so a fresh clone of this repo has neither guard until they are linked.** That is a real gap, named rather than papered over.
+
+None of those three is aspirational, and this directory is not the whole enforcement layer. What is here runs; what is named elsewhere and missing here is named accurately and registered somewhere this repo cannot carry.
+
 | Hook | Event | What it does | Protocols enforced |
 |------|-------|--------------|-------------------|
 | `session-start.sh` | `SessionStart` | Writes session-start timestamp + baseline commit hash; computes P8 retro status | P8 |
