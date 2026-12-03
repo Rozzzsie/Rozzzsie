@@ -2,6 +2,10 @@
 
 The enforcement layer. These scripts are what make the protocols mechanical instead of aspirational.
 
+> **This layer is a dated snapshot — read its protocol numbers as that generation's, not as current.** The scripts here were published 2026-06-09, against the protocol scheme of that time: `P5` is learning capture, `P6` is cross-pollination, `P7` is session close, and `P8` is the retrospective. The live scheme, which `CLAUDE.md` in this repo describes, renumbered those to **P6 / P7 / P9 / P10** and has since factored the rituals into independently versioned units. The table and script bodies below are left at their original numbering deliberately: renumbering them would make a six-month-old enforcement layer claim to be the current one, which is a worse defect than a dated one.
+>
+> **One exception, corrected 2026-12-03:** `post-edit-reminder.sh` emitted a checkpoint bar reading `[checkpoint: P3 | P4 | P5]`. That is not a stale label a reader interprets — it is a template a reader *copies*, and the live field is `P6`, as `CLAUDE.md` states. The bar field and the two instructional labels in the same emitted string were corrected; nothing else in this directory was.
+
 | Hook | Event | What it does | Protocols enforced |
 |------|-------|--------------|-------------------|
 | `session-start.sh` | `SessionStart` | Writes session-start timestamp + baseline commit hash; computes P8 retro status | P8 |

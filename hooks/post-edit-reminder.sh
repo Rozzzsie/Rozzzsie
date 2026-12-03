@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Post-edit reminder hook — Protocols 3.2
-# Emits PostToolUse hookSpecificOutput JSON with P4/P5/P6 reminders after Edit|Write.
+# Emits PostToolUse hookSpecificOutput JSON with P4/P6/P7 reminders after Edit|Write.
 # Registered in .claude/settings.json so it fires in sessions started
 # from any cwd. Cwd guard below ensures no-op outside this repo.
 #
@@ -24,7 +24,7 @@ if [[ "$file_path" == /tmp/* ]]; then
   jq -n '{
     "hookSpecificOutput": {
       "hookEventName": "PostToolUse",
-      "additionalContext": "CHECKPOINT BAR — append this line at the END of your next response:\n[checkpoint: P3 — <status> | P4 — <status> | P5 — <status>]\nThis is Tier 2. Stop-gate blocks without a ## Checkpoint bar section in your P3 trace."
+      "additionalContext": "CHECKPOINT BAR — append this line at the END of your next response:\n[checkpoint: P3 — <status> | P4 — <status> | P6 — <status>]\nThis is Tier 2. Stop-gate blocks without a ## Checkpoint bar section in your P3 trace."
     }
   }'
   exit 0
@@ -34,6 +34,6 @@ fi
 jq -n '{
   "hookSpecificOutput": {
     "hookEventName": "PostToolUse",
-    "additionalContext": "CHECKPOINT BAR — append this line at the END of your next response:\n[checkpoint: P3 — <status> | P4 — <status> | P5 — <status>]\nThis is Tier 2. Stop-gate blocks without a ## Checkpoint bar section in your P3 trace.\n---\nSUPERVISE LAYER — post-edit gate (HARD GATE):\nP4: Update CONTEXT.md + append CHANGELOG.md if this was a meaningful work increment.\nP5: Did anything surprise you? If yes, capture in LEARNINGS.md AND propagate to rules (update CLAUDE.md / output-checklist.md).\nP6: If the file you just edited is in a personal or lightweight workspace, P6 (cross-pollination) is specifically due — seed relevant workspace LEARNINGS.md files now."
+    "additionalContext": "CHECKPOINT BAR — append this line at the END of your next response:\n[checkpoint: P3 — <status> | P4 — <status> | P6 — <status>]\nThis is Tier 2. Stop-gate blocks without a ## Checkpoint bar section in your P3 trace.\n---\nSUPERVISE LAYER — post-edit gate (HARD GATE):\nP4: Update CONTEXT.md + append CHANGELOG.md if this was a meaningful work increment.\nP6: Did anything surprise you? If yes, capture in LEARNINGS.md AND propagate to rules (update CLAUDE.md / output-checklist.md).\nP7: If the file you just edited is in a personal or lightweight workspace, P7 (cross-pollination) is specifically due — seed relevant workspace LEARNINGS.md files now."
   }
 }'
