@@ -11,7 +11,7 @@ On every session open at the repo root, the agent reads, in order:
 2. Operator profile + communication style — private; informs tone, stakeholder map, sign-off rules
 3. `LEARNINGS.md` — cross-workspace insights
 4. `_config/output-checklist.md` — quality gate applied before any deliverable is marked done
-5. `_config/agent-protocols.md` — the doc the hooks enforce. Shape is legible from the hooks and the checkpoint bar in this repo.
+5. `_config/agent-protocols.md` — the protocol layer. In this public copy that page is a map of the private specification: it leads with the three mechanisms that carry the system, names each protocol's enforcement tier, and says what is published versus private. Read it before the hooks, not after — the scripts in `hooks/` are a dated snapshot and carry their own generation's protocol numbering.
 6. Cross-workspace status dashboard (`CONTEXT.md`) — private; surfaces BLOCKER flags and retro status
 
 Then the agent presents a one-paragraph status brief and offers to dive into a named workspace. When one is named, the agent descends into that workspace and loads its own `CLAUDE.md` + `CONTEXT.md` + `LEARNINGS.md` — same triad, one level down — plus recent CHANGELOG entries and any fresh inputs. It flags anything modified after the last logged session so yesterday's state never masquerades as today's.
@@ -83,8 +83,9 @@ Every workspace has an `_input/` folder for raw materials (Slack exports, meetin
 
 ## Versioned-file naming convention (shipped 2026-04-15, Option C)
 Governance docs that carry a semver version (currently: `agent-protocols`) use the **symlink-canonical pattern** — same shape as the pre-commit hook (`.git/hooks/pre-commit → ../../_config/hooks/pre-commit`):
-- **Canonical file** carries the full version in its filename: `_config/agent-protocols-3.11.md` (current). When version bumps to 3.10.5 or 4.0.0, the canonical is renamed to match.
-- **Stable symlink** sits alongside: `_config/agent-protocols.md → agent-protocols-3.11.md`. All live references — workspace CLAUDE.md files, hooks, output-checklist, roles-map, design docs — point at the symlink path (`_config/agent-protocols.md`). The symlink retargets on version bump; references never need updating.
+- **Canonical file** carries the full version in its filename — `_config/<doc>-<MAJOR.MINOR.PATCH>.md`. When the version bumps, the canonical is renamed to match. (Illustrative, not a live path: the previous wording named a specific version as "current" and went stale, which is the failure this whole convention exists to prevent.)
+- **Stable symlink** sits alongside: `_config/<doc>.md → <doc>-<MAJOR.MINOR.PATCH>.md`. All live references — workspace CLAUDE.md files, hooks, output-checklist, roles-map, design docs — point at the symlink path. The symlink retargets on version bump; references never need updating.
+- **Not applied to this repo's `_config/agent-protocols.md`, deliberately.** The published page is a map of the private specification rather than a copy of it, so it tracks that spec's shape and not its version number — it has no version to bump, and is a regular file at the stable path. The convention above is live in the workspace this repo mirrors.
 - **Rule**: on every version bump (patch OR minor OR major), do two things: (1) `git mv` the canonical to the new full-version filename; (2) `ln -sfn <new-canonical> _config/agent-protocols.md` to retarget the symlink. References are untouched forever. Historical CHANGELOG/CONTEXT entries keep their original path strings — past facts stay past-accurate.
 - **Why this shape**: semver visibility (Finder / `ls` shows current version instantly via the canonical) plus reference stability (the ~14-file rename cost at 3.2 → 3.3 is now a one-line `ln -sfn` command). Same engineering win as the pre-commit VC meta-gap close — canonical tracked + stable reference path.
 - **When to apply to a new doc**: any governance doc that will carry a semver version in its header. One-off reference docs without a version don't need this.
