@@ -93,3 +93,23 @@ sc_staged_set() {
   printf 'input-set=%s repo=%s\n' "$n" "$top" >&2
   return 0
 }
+
+# sc_headings — the permitted H2 headings declared for a surface, one per
+# line. Manifest records are `heading|<path>|<text>`; the `heading` key can
+# never collide with a surface path, so sc_resolve's equality loop is
+# unaffected by their presence.
+sc_headings() {
+  local want="${1:-}"
+  if [[ -z "$want" ]]; then
+    printf 'sc_headings: no surface path given\n' >&2
+    return 2
+  fi
+  local line rest path
+  while IFS= read -r line; do
+    [[ "$line" == 'heading|'* ]] || continue
+    rest="${line#heading|}"
+    path="${rest%%|*}"
+    [[ "$path" == "$want" ]] || continue
+    printf '%s\n' "${rest#*|}"
+  done <<< "$SC_SURFACES"
+}
