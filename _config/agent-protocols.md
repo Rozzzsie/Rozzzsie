@@ -53,7 +53,7 @@ The current version and status live in [`CONTEXT.md`](../CONTEXT.md), not here. 
 
 ## What is published, and what is not
 
-**Published, and checkable:** the enforcement layer in [`hooks/`](../hooks/), the quality gate in [`output-checklist.md`](output-checklist.md), the agent definitions in [`agents/`](../agents/), the response gate and state-update contract in [`CLAUDE.md`](../CLAUDE.md), and the retrospective record in [`_retro/`](../_retro/).
+**Published, and checkable:** the enforcement layer in [`hooks/`](../hooks/), the quality gate in [`output-checklist.md`](output-checklist.md), the agent definitions in [`agents/`](../agents/), the response gate and state-update contract in [`CLAUDE.md`](../CLAUDE.md), and the retrospective record in [`retros/`](../retros/).
 
 **Not published:** the full ritual specifications, the operator profile, the communication-style rules, and the cross-workspace status dashboard. These are private to the live workspace. They are not withheld to make the system look tidier — they carry an operator's stakeholder map, employer-specific working context, and private workspace content, none of which belongs on a public track.
 
@@ -65,4 +65,4 @@ The current version and status live in [`CONTEXT.md`](../CONTEXT.md), not here. 
 
 A reference architecture for running agent-assisted work under governance, built and operated by one person on live work rather than designed in the abstract. It is deliberately employer-agnostic and CLI-agnostic: the three mechanisms above are a blocking close hook, a transcript parser, and a tool-restricted reviewer, and none of them depends on a particular vendor's harness.
 
-The rules here were not drafted up front. Each has a catalyst — a specific failure, usually with a measurement attached — and the retrospective record in [`_retro/`](../_retro/) includes the ones that turned out to be wrong and were corrected. That history is the evidence the loop closes, and it is why the layer is worth reading as a system rather than as overhead.
+The rules here were not drafted up front. Each has a catalyst — a specific failure, usually with a measurement attached — and the retrospective record in [`retros/`](../retros/) includes the ones that turned out to be wrong and were corrected. That history is the evidence the loop closes, and it is why the layer is worth reading as a system rather than as overhead.
