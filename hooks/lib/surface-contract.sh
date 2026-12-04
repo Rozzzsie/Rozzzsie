@@ -59,9 +59,13 @@ sc_fold_message() {
   local surface="${1:-<surface>}"
   local measured="${2:-}"
   local bound="${3:-}"
-  printf '%s is over its declared bound' "$surface"
+  # Neutral as to WHICH threshold was crossed: this function is called from
+  # both the warn and the block band, and in the warn band the surface is
+  # UNDER its block bound. A status that overstates the breach looks
+  # actionable, which is worse than one that is merely missing.
+  printf '%s needs a fold' "$surface"
   if [[ -n "$measured" && -n "$bound" ]]; then
-    printf ' (%s against %s)' "$measured" "$bound"
+    printf ' (measured %s; block bound %s)' "$measured" "$bound"
   fi
   printf '.\n'
   printf 'The remedy is a FOLD, never a prune: move the narrative to CHANGELOG.md\n'
