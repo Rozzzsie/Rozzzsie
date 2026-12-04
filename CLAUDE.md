@@ -63,10 +63,12 @@ Do not improvise the format. P10 cross-references the self-reported counts again
 ## Workspaces
 | Workspace | Purpose |
 |-----------|---------|
-| `workspaces/team-leadership-2026/` | Supports Rosie's informal L4 leadership work: hiring, coaching, team comms, performance |
-| `workspaces/ai-champion-2026/` | AI champion work: improving an AI chatbot's behavior, routing, and response quality in the Product Support ticketing interface |
-| `workspaces/docs-sync-2026/` | Product docs sync: Confluence docs sync, product release tracking, cross-functional alignment, client ticket support |
-| `workspaces/kb-architecture-2026/` | Product Support Knowledge Bank for an AI-driven media analysis workspace + a generative-AI brand monitoring tool: snippet library complete (37 snippets, 8 buckets); pipeline built; second tool rescope pending. Co-owned with a peer specialist. |
+| `workspaces/docs-sync-2026/` | Product docs sync: Confluence docs sync, product release tracking, cross-functional alignment, client ticket support. The one work surface published here, as a worked example. |
+
+The other work surfaces are private. Publishing sanitized mirrors of live
+internal state was tried and dropped: the mirrors were not useful to read and
+were not honest about what they omitted. One example carried far enough to
+argue with is worth more than four redacted ones.
 
 ## Input layer convention
 Every workspace has an `_input/` folder for raw materials (Slack exports, meeting transcripts, ticket data, etc.).

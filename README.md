@@ -87,7 +87,7 @@ Agents are Claude Code subagents: each one's brief is its prompt. **Grants below
 - [`retros/`](retros/) — thirty-two sanitized retrospective sidecars, one per cycle. The dashboard's input.
 - [`dashboard/`](dashboard/) — the observability layer. Release notes in [`dashboard/README.md`](dashboard/README.md).
 - [`agents/`](agents/) — one brief per agent.
-- [`workspaces/`](workspaces/) — four sanitized work surfaces, including one [worked example](workspaces/docs-sync-2026/README.md) shown close enough to argue with.
+- [`workspaces/`](workspaces/) — one [worked example](workspaces/docs-sync-2026/README.md), shown close enough to argue with. The rest are private.
 - [`CHANGELOG.md`](CHANGELOG.md) — nine retrospective cycles in full, plus the release-note record.
 - [`CONTEXT.md`](CONTEXT.md) / [`LEARNINGS.md`](LEARNINGS.md) — the cross-workspace state and insight surfaces, as shape rather than live content.
 - [`_config/output-checklist.md`](_config/output-checklist.md) — the quality gate every deliverable runs through.
