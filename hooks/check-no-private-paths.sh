@@ -52,6 +52,19 @@ if [ "${PRIVATE_NAMES_COUNT:-0}" -lt 3 ]; then
   exit 1
 fi
 
+# FAIL CLOSED on the hard-exclude list too, and for a sharper reason: its
+# entries are the paths the substitute map rejects by NAME. An unresolved list
+# means the arm matches nothing, and the files it exists to stop are exactly the
+# ones a publication commit is most likely to sweep in.
+if [ "${PUBLIC_EXCLUDES_COUNT:-0}" -lt 5 ]; then
+  {
+    echo "⛔ BLOCKED — the hard-exclude list did not resolve."
+    _pe_unresolved_msg
+    echo "    Or bypass this one commit if you are certain:  git commit --no-verify"
+  } >&2
+  exit 1
+fi
+
 # Files that legitimately name a private workspace and must be exempt.
 # EMPTY, and that is the point — see the header. Newline-delimited, not an array:
 # bash 3.2 errors on ${arr[@]} for an empty array under `set -u`, which would block
@@ -59,13 +72,34 @@ fi
 # Add an entry only with a stated reason; every entry is coverage removed.
 ALLOWLIST=""
 
-staged=$(git diff --cached --name-only --diff-filter=ACM)
+# ⛔ ACMTR, NOT ACM (#511, measured 2026-12-03). ACM omits T (typechange) and
+# R (rename), so a file that changed type or was renamed was never read and the
+# guard returned a clean pass on it — measured at 2 of 3 staged files graded,
+# exit 0. A rename is the likelier everyday producer: a `git mv` of a draft into
+# a published path IS a publication event. Direction before the fix: FAILS OPEN,
+# on the one boundary in this tree where fail-open is the expensive direction.
+staged=$(git diff --cached --name-only --diff-filter=ACMTR)
+
+# Report the input set, always and before any verdict. A gate that never fired
+# is not a gate that passed, and at the exit code the two are identical — which
+# is precisely how #511 survived: it graded a plausible non-zero SUBSET, exited
+# 0, and the number it graded was the only thing that would have shown it.
+printf 'check-no-private-paths: input-set=%s\n' "$(printf '%s\n' "$staged" | /usr/bin/grep -c . || true)" >&2
+
 [ -z "$staged" ] && exit 0
 
 violations=""
 
 for f in $staged; do
   if [ -n "$ALLOWLIST" ] && printf '%s\n' "$ALLOWLIST" | /usr/bin/grep -qxF "$f"; then
+    continue
+  fi
+
+  # (0) HARD EXCLUDE — the map's path-level reject set. Runs FIRST and decides
+  # on the NAME alone: the map's own order is filename reject, THEN content
+  # scrub, and "if name matches, reject — do not read" is the instruction.
+  if pat=$(_pe_matches "$f"); then
+    violations="${violations}  EXCLUDE  ${f}  (hard-exclude pattern '${pat}' from ${PUBLIC_EXCLUDES_SOURCE})"$'\n'
     continue
   fi
 

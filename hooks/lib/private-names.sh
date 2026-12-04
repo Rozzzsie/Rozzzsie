@@ -21,6 +21,16 @@
 #   PRIVATE_NAMES_COUNT   integer, 0 when unresolved
 #   PRIVATE_NAMES_SOURCE  the path it read, or empty
 #
+#   PUBLIC_EXCLUDES_LIST    newline-delimited path patterns, or empty
+#   PUBLIC_EXCLUDES_COUNT   integer, 0 when unresolved
+#   PUBLIC_EXCLUDES_SOURCE  the path it read, or empty
+#
+#   The second list is the HARD-EXCLUDE set: filenames and path fragments the
+#   substitute map rejects BY NAME, before any content pass. Same three-variable
+#   contract and the same fail-closed obligation. It lives outside this repo for
+#   the same reason the names list does, and additionally because several of its
+#   entries are themselves the names of files that must never appear here.
+#
 # THE CALLER'S OBLIGATION, AND IT IS NOT OPTIONAL
 #   An unresolved list makes any caller match nothing and therefore pass everything —
 #   the failure mode that is indistinguishable from success. Every caller MUST test
@@ -48,6 +58,63 @@ PRIVATE_NAMES_COUNT=${PRIVATE_NAMES_COUNT:-0}
 # -E is mandatory downstream: BSD grep does not honour BRE \| and silently under-counts.
 PRIVATE_NAMES_ALT=$(printf '%s' "$PRIVATE_NAMES_LIST" | tr '\n' '|')
 PRIVATE_NAMES_ALT="${PRIVATE_NAMES_ALT%|}"
+
+PUBLIC_EXCLUDES_LIST=""
+PUBLIC_EXCLUDES_SOURCE=""
+PUBLIC_EXCLUDES_COUNT=0
+
+_pe_path=$(git config --get rozzzsie.publicExcludesFile 2>/dev/null || true)
+[ -n "$_pe_path" ] || _pe_path="../Rozzzsie/_config/public-surface-excludes.txt"
+
+if [ -f "$_pe_path" ]; then
+  PUBLIC_EXCLUDES_LIST=$(/usr/bin/grep -vE '^[[:space:]]*(#|$)' "$_pe_path" 2>/dev/null | tr -d ' \t' || true)
+  PUBLIC_EXCLUDES_SOURCE="$_pe_path"
+  PUBLIC_EXCLUDES_COUNT=$(printf '%s\n' "$PUBLIC_EXCLUDES_LIST" | /usr/bin/grep -c . || true)
+fi
+PUBLIC_EXCLUDES_COUNT=${PUBLIC_EXCLUDES_COUNT:-0}
+
+_pe_unresolved_msg() {
+  echo ""
+  echo "    hard-exclude list: ${PUBLIC_EXCLUDES_COUNT} pattern(s) resolved from '${PUBLIC_EXCLUDES_SOURCE:-<nothing>}'."
+  echo "    Expected at least 5. This list is the map's path-level reject set, and it"
+  echo "    lives OUTSIDE this repo by design, so a missing private tree or a moved"
+  echo "    path disarms the hard-exclude arm entirely."
+  echo ""
+  echo "    Fix by pointing at it explicitly, once per clone:"
+  echo "        git config rozzzsie.publicExcludesFile /abs/path/to/public-surface-excludes.txt"
+  echo ""
+}
+
+# Does a staged path match a hard-exclude pattern? Match on NAME only; the
+# caller must never read the file to decide. Three shapes, in order:
+#   `dir/`   — a path segment anywhere in the path
+#   `a*b`    — a glob, against the full path and against the basename
+#   `name`   — exact full path, exact basename, or a trailing /name
+_pe_matches() {
+  _pe_f="$1"
+  while IFS= read -r _pe_pat; do
+    [ -n "$_pe_pat" ] || continue
+    case "$_pe_pat" in
+      */)
+        if [[ "$_pe_f" == "$_pe_pat"* || "$_pe_f" == *"/$_pe_pat"* ]]; then
+          printf '%s\n' "$_pe_pat"; return 0
+        fi
+        ;;
+      *[*?]*)
+        # shellcheck disable=SC2053
+        if [[ "$_pe_f" == $_pe_pat || "${_pe_f##*/}" == $_pe_pat ]]; then
+          printf '%s\n' "$_pe_pat"; return 0
+        fi
+        ;;
+      *)
+        if [[ "$_pe_f" == "$_pe_pat" || "${_pe_f##*/}" == "$_pe_pat" || "$_pe_f" == *"/$_pe_pat" ]]; then
+          printf '%s\n' "$_pe_pat"; return 0
+        fi
+        ;;
+    esac
+  done <<< "$PUBLIC_EXCLUDES_LIST"
+  return 1
+}
 
 _pn_unresolved_msg() {
   echo ""
