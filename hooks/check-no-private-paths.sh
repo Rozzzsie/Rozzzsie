@@ -78,19 +78,48 @@ ALLOWLIST=""
 # exit 0. A rename is the likelier everyday producer: a `git mv` of a draft into
 # a published path IS a publication event. Direction before the fix: FAILS OPEN,
 # on the one boundary in this tree where fail-open is the expensive direction.
-staged=$(git diff --cached --name-only --diff-filter=ACMTR)
+# ⛔ NUL-DELIMITED, AND NEVER THROUGH COMMAND SUBSTITUTION (Kimi review
+# 2026-12-04, finding 1). The enumeration used to be `staged=$(git diff
+# --name-only)` consumed by `for f in $staged`, an UNQUOTED expansion: a staged
+# path containing a space was word-split into fragments, neither fragment
+# existed in the index, both `git show` calls failed, this script's own
+# `2>/dev/null` discarded the errors, grep received empty input and reported no
+# match. The file was never read and the guard exited 0 — measured, on the one
+# boundary in this tree where fail-open is the expensive direction.
+#
+# The list goes to a FILE, not a variable: bash command substitution strips NUL
+# bytes, so `$(git diff -z)` would silently collapse the very delimiter that
+# makes this safe. Reading from a file also keeps the loop in the CURRENT shell,
+# so `violations` survives it — a pipeline would put the loop in a subshell and
+# every violation found would be discarded at the `done`.
+_cnpp_tmp="$(mktemp)" || { echo "check-no-private-paths: mktemp failed — refusing to grade" >&2; exit 2; }
+_cnpp_blob="$(mktemp)" || { echo "check-no-private-paths: mktemp failed — refusing to grade" >&2; exit 2; }
+trap 'rm -f "$_cnpp_tmp" "$_cnpp_blob"' EXIT HUP INT TERM
+
+git diff --cached --name-only -z --diff-filter=ACMTR > "$_cnpp_tmp"
+_cnpp_rc=$?
+# ⛔ AN OPERATIONAL FAILURE IS NOT AN EMPTY CORPUS (finding 7). A failed
+# `git diff` used to yield an empty `staged`, which read as "nothing is staged"
+# and exited 0. A zero-size corpus is the result a close cascade is LOOKING
+# for, so it passes affirmatively and no zero-keyed tripwire fires.
+if [ "$_cnpp_rc" -ne 0 ]; then
+  printf 'check-no-private-paths: git diff --cached failed (rc=%s) — refusing to grade\n' "$_cnpp_rc" >&2
+  exit 2
+fi
 
 # Report the input set, always and before any verdict. A gate that never fired
 # is not a gate that passed, and at the exit code the two are identical — which
 # is precisely how #511 survived: it graded a plausible non-zero SUBSET, exited
 # 0, and the number it graded was the only thing that would have shown it.
-printf 'check-no-private-paths: input-set=%s\n' "$(printf '%s\n' "$staged" | /usr/bin/grep -c . || true)" >&2
+staged_count=0
+while IFS= read -r -d '' f; do staged_count=$((staged_count + 1)); done < "$_cnpp_tmp"
+printf 'check-no-private-paths: input-set=%s\n' "$staged_count" >&2
 
-[ -z "$staged" ] && exit 0
+[ "$staged_count" -eq 0 ] && exit 0
 
 violations=""
 
-for f in $staged; do
+while IFS= read -r -d '' f; do
   if [ -n "$ALLOWLIST" ] && printf '%s\n' "$ALLOWLIST" | /usr/bin/grep -qxF "$f"; then
     continue
   fi
@@ -104,20 +133,55 @@ for f in $staged; do
   fi
 
   # (1) the staged PATH itself sits under a private name.
-  # Unanchored on the left, preserving the original glob semantics: over-triggering
+  #
+  # ⛔ NO TRAILING `/` IS REQUIRED ANY MORE (Kimi review 2026-12-04, finding 2).
+  # Both expressions used to demand `(${ALT})/`, so a plain reference — `../NAME `
+  # followed by a space, or `../NAME` at end-of-line — could not match, and those
+  # are ordinary private path references, exactly the scope this guard's header
+  # claims to cover.
+  #
+  # The fix DROPS the slash rather than adding an end-of-line alternative. `$`
+  # inside an ERE alternation is only portably an anchor at the pattern's true
+  # edge, so `(…|$)` is precisely the construct that reads correct and silently
+  # under-matches on BSD grep — the same shape as the BRE-alternation trap this
+  # file already warns about. A bare-name match strictly WIDENS, and widening
   # here fails CLOSED, which is the direction this guard should err in.
-  if printf '%s' "$f" | /usr/bin/grep -qE "(${PRIVATE_NAMES_ALT})/"; then
+  printf '%s' "$f" | /usr/bin/grep -qE "(${PRIVATE_NAMES_ALT})"
+  _cnpp_path_rc=$?
+  if [ "$_cnpp_path_rc" -eq 0 ]; then
     violations="${violations}  PATH     ${f}"$'\n'
+  elif [ "$_cnpp_path_rc" -gt 1 ]; then
+    # ⛔ STATUS 2 IS NOT "NO MATCH" (finding 3). grep returns 1 for a clean
+    # corpus and >1 for a broken one; an `if grep -qE` reads them identically,
+    # which is how an invalid watch-list alternation became a silent clean pass.
+    printf 'check-no-private-paths: the watch-list matcher is not usable as an ERE (grep rc=%s) — refusing to grade\n' \
+      "$_cnpp_path_rc" >&2
+    exit 2
   fi
 
-  # (2) staged CONTENT quotes a private workspace as a path segment.
+  # (2) staged CONTENT quotes a private workspace name.
   # -E is mandatory: BSD grep does not honour BRE \| alternation and silently under-counts.
-  if hits=$(git show ":${f}" 2>/dev/null | /usr/bin/grep -nE "(workspaces/)?(${PRIVATE_NAMES_ALT})/" 2>/dev/null); then
+  # git show's status is checked SEPARATELY from grep's: piping them put an
+  # object-read failure behind grep's "no match" (finding 7).
+  git show ":${f}" > "$_cnpp_blob" 2>/dev/null
+  _cnpp_show_rc=$?
+  if [ "$_cnpp_show_rc" -ne 0 ]; then
+    printf 'check-no-private-paths: git show ":%s" failed (rc=%s) — refusing to grade\n' \
+      "$f" "$_cnpp_show_rc" >&2
+    exit 2
+  fi
+  hits="$(/usr/bin/grep -nE "(workspaces/)?(${PRIVATE_NAMES_ALT})" "$_cnpp_blob")"
+  _cnpp_grep_rc=$?
+  if [ "$_cnpp_grep_rc" -eq 0 ]; then
     while IFS= read -r line; do
       [ -n "$line" ] && violations="${violations}  CONTENT  ${f}:${line}"$'\n'
     done <<< "$hits"
+  elif [ "$_cnpp_grep_rc" -gt 1 ]; then
+    printf 'check-no-private-paths: the watch-list matcher is not usable as an ERE (grep rc=%s) — refusing to grade\n' \
+      "$_cnpp_grep_rc" >&2
+    exit 2
   fi
-done
+done < "$_cnpp_tmp"
 
 if [ -n "$violations" ]; then
   echo "⛔ BLOCKED — private-workspace reference staged for the PUBLIC repo." >&2

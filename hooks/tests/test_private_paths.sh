@@ -12,6 +12,11 @@
 # fail against the PRE-FIX guard, by assertion, naming the omitted path. A
 # test that has never failed against the unfixed code is not a regression
 # test.
+#
+# Cases 7-12 are the Kimi adversarial review of 2026-12-04, one case per
+# finding it confirmed. Each was watched failing against the pre-review guard
+# before the fix was written, and each asserts on its own finding's SUBJECT
+# rather than on a generic error tail.
 
 set -u
 
@@ -177,7 +182,127 @@ else
       "rc=0 and the literal 'input-set=2'" "$out"
 fi
 
-rm -rf "$G6"
-rm -rf "$G1" "$G2" "$G3" "$G4" "$G5"
+# ---------------------------------------------------------------- case 7
+# REVIEW FINDING 1 (HIGH, OPEN) — a SPACE in the staged pathname.
+# `for f in $staged` word-splits the name into two fragments; neither exists
+# in the index, so both `git show` calls fail, the guard's own 2>/dev/null
+# discards the errors, grep receives empty input and reports no match. The
+# file is never read and the guard exits 0 — on the one boundary in this tree
+# where fail-open is the expensive direction.
+G7="$(mkguardrepo)"
+mkdir -p "$G7/docs"
+printf 'workspaces/%s/secret.md\n' "$SENTINEL" > "$G7/docs/leak note.md"
+git -C "$G7" add "docs/leak note.md"
+staged="$(git -C "$G7" diff --cached --name-only)"
+[[ "$staged" == *'leak note.md'* ]] || fatal "fixture did not stage the spaced path: $staged"
+# The fixture is only meaningful if the split fragments are absent from the index.
+git -C "$G7" cat-file -e ':docs/leak' 2>/dev/null && fatal "fragment 'docs/leak' exists; fixture void"
+out="$(runguard "$G7")"; rc=$?
+if [[ $rc -ne 0 && "$out" == *'leak note.md'* ]]; then
+  ok 'a staged path containing a SPACE is read whole and blocks'
+else
+  bad 'a staged path containing a SPACE is read whole and blocks' "$rc" \
+      "non-zero rc and the WHOLE path 'docs/leak note.md' named, not a fragment" "$out"
+fi
+
+# ---------------------------------------------------------------- case 8
+# REVIEW FINDING 2 (HIGH, OPEN) — a private name NOT followed by a slash.
+# Both expressions required `(${ALT})/`, so a plain reference like `../NAME `
+# or `../NAME` at end-of-line could not match. These are ordinary private path
+# references, which is exactly the scope the guard's header claims.
+G8="$(mkguardrepo)"
+mkdir -p "$G8/docs"
+printf 'See ../%s for details.\n' "$SENTINEL" > "$G8/docs/leak.md"
+git -C "$G8" add docs/leak.md
+/usr/bin/grep -q "$SENTINEL/" "$G8/docs/leak.md" && fatal "fixture content has a trailing slash; it would match pre-fix"
+out="$(runguard "$G8")"; rc=$?
+if [[ $rc -ne 0 && "$out" == *'docs/leak.md'* ]]; then
+  ok 'a private name with no trailing slash is still caught'
+else
+  bad 'a private name with no trailing slash is still caught' "$rc" \
+      "non-zero rc and 'docs/leak.md' named" "$out"
+fi
+
+# ---------------------------------------------------------------- case 9
+# REVIEW FINDING 3 (HIGH, OPEN) — a watch-list entry holding an ERE
+# metacharacter. PRIVATE_NAMES_ALT was a raw `tr '\n' '|'` join, so one such
+# entry makes the whole alternation invalid; grep then exits 2, and every `if`
+# in the guard read status 2 the same as status 1 ("no match"). The resolved
+# COUNT still succeeded, so the guard reported a healthy watch list while
+# holding no functioning matcher at all.
+G9="$(mkguardrepo)"
+{ printf 'Alpha\n'; printf 'Beta\n'; printf '[\n'; } > "$G9/fixture/names.txt"
+mkdir -p "$G9/docs"
+printf 'workspaces/Alpha/secret.md\n' > "$G9/docs/leak.md"
+git -C "$G9" add docs/leak.md
+# Positive control on the fixture itself: the raw join really is an invalid ERE.
+printf 'x\n' | /usr/bin/grep -qE 'Alpha|Beta|[' 2>/dev/null
+[[ $? -gt 1 ]] || fatal "the raw join is a VALID ERE here; fixture does not exercise the finding"
+out="$(runguard "$G9")"; rc=$?
+if [[ $rc -ne 0 && "$out" == *'docs/leak.md'* ]]; then
+  ok 'a metacharacter in the watch list does not disable the matcher'
+else
+  bad 'a metacharacter in the watch list does not disable the matcher' "$rc" \
+      "non-zero rc and 'docs/leak.md' named as a CONTENT hit on Alpha" "$out"
+fi
+
+# ---------------------------------------------------------------- case 10
+# REVIEW FINDING 6 (MEDIUM, OPEN) — a bracket glob never reaches the glob
+# branch. The dispatch tested `*[*?]*`, which recognises only `*` and `?`, so
+# `[ab].secret` fell through to the bare-name branch and matched nothing.
+# ANTICIPATORY against today's list, which uses no bracket patterns — the
+# exposure is in the matcher, not in the data.
+G10="$(mkguardrepo)"
+printf '[ab].secret\n' >> "$G10/fixture/excludes.txt"
+mkdir -p "$G10/docs"
+printf 'nothing private in this fixture\n' > "$G10/docs/a.secret"
+git -C "$G10" add docs/a.secret
+out="$(runguard "$G10")"; rc=$?
+if [[ $rc -ne 0 && "$out" == *'a.secret'* && "$out" == *'hard-exclude'* ]]; then
+  ok 'a bracket-glob exclude pattern reaches the glob branch'
+else
+  bad 'a bracket-glob exclude pattern reaches the glob branch' "$rc" \
+      "non-zero rc, 'docs/a.secret' named, and 'hard-exclude' cited" "$out"
+fi
+
+# ---------------------------------------------------------------- case 11
+# REVIEW FINDING 8 (MEDIUM, OPEN on macOS) — case variants evade the exact
+# comparison. On this machine's default case-insensitive APFS,
+# `docs/CREDENTIALS.JSON` and `docs/credentials.json` identify ONE worktree
+# file, so a case-sensitive exclude list is a list with holes in it.
+G11="$(mkguardrepo)"
+mkdir -p "$G11/docs"
+printf 'nothing private in this fixture\n' > "$G11/docs/CREDENTIALS.JSON"
+git -C "$G11" add -f docs/CREDENTIALS.JSON
+staged="$(git -C "$G11" diff --cached --name-only)"
+[[ "$staged" == *'CREDENTIALS.JSON'* ]] || fatal "fixture did not stage the upper-case name: $staged"
+out="$(runguard "$G11")"; rc=$?
+if [[ $rc -ne 0 && "$out" == *'CREDENTIALS.JSON'* && "$out" == *'hard-exclude'* ]]; then
+  ok 'a case variant of an excluded filename still blocks'
+else
+  bad 'a case variant of an excluded filename still blocks' "$rc" \
+      "non-zero rc, 'docs/CREDENTIALS.JSON' named, and 'hard-exclude' cited" "$out"
+fi
+
+# ---------------------------------------------------------------- case 12
+# REVIEW FINDING 7 (MEDIUM, OPEN) — an operational git failure became a clean
+# pass. A failed `git diff --cached` yielded an empty `staged`, which the
+# guard read as "nothing staged" and exited 0 on. An unreadable index is the
+# cheapest way to produce that, and a zero-size corpus is exactly the result a
+# close cascade is looking for, so nothing downstream would have noticed.
+G12="$(mkguardrepo)"
+printf 'ordinary content\n' > "$G12/ordinary.md"
+git -C "$G12" add ordinary.md
+mkdir -p "$G12/badindex"   # a DIRECTORY where git expects an index file
+out="$(GIT_INDEX_FILE="$G12/badindex" /usr/bin/env -C "$G12" /bin/bash hooks/check-no-private-paths.sh 2>&1)"; rc=$?
+if [[ $rc -eq 2 && "$out" == *'git diff'* ]]; then
+  ok 'a failed git diff refuses to grade instead of passing clean'
+else
+  bad 'a failed git diff refuses to grade instead of passing clean' "$rc" \
+      "rc=2 and the failure named as a 'git diff' failure, never a clean exit 0" "$out"
+fi
+
+rm -rf "$G1" "$G2" "$G3" "$G4" "$G5" "$G6"
+rm -rf "$G7" "$G8" "$G9" "$G10" "$G11" "$G12"
 printf '\n%s passed, %s failed\n' "$PASSED" "$FAILED"
 [[ $FAILED -eq 0 ]]

@@ -54,10 +54,42 @@ if [ -f "$_pn_path" ]; then
 fi
 PRIVATE_NAMES_COUNT=${PRIVATE_NAMES_COUNT:-0}
 
+# ⛔ EVERY ENTRY IS ERE-ESCAPED BEFORE THE JOIN (Kimi review 2026-12-04, finding 3).
+# The join used to be a bare `tr '\n' '|'`, which treats the watch list as REGEX
+# SOURCE rather than as literals. Two consequences, in opposite directions:
+#   OPEN  — one entry holding an unbalanced metacharacter (`[`) makes the whole
+#           alternation an invalid ERE. grep then exits 2, and an `if grep -qE`
+#           reads status 2 exactly like status 1, "no match". The resolved COUNT
+#           still succeeds, so the guard reports a healthy watch list while
+#           holding no functioning matcher at all. Measured: with a 3-entry list
+#           ending in `[`, a file quoting entry 1 passed clean.
+#   CLOSED — a literal `.` in a name (`Team.A`) matches any character, so
+#           `TeamXA` is a false positive.
+# Escaping is done in pure bash rather than with sed: the sed bracket expression
+# that quotes these characters needs its own escaping, and that is the layer the
+# defect would hide in next.
+_pn_escape_ere() {
+  local _s="$1" _out="" _i _c
+  for (( _i = 0; _i < ${#_s}; _i++ )); do
+    _c="${_s:_i:1}"
+    case "$_c" in
+      [a-zA-Z0-9_-]) _out="$_out$_c" ;;
+      *)             _out="$_out\\$_c" ;;
+    esac
+  done
+  printf '%s' "$_out"
+}
+
 # Alternation for grep -E. Empty when unresolved; callers must not reach this.
 # -E is mandatory downstream: BSD grep does not honour BRE \| and silently under-counts.
-PRIVATE_NAMES_ALT=$(printf '%s' "$PRIVATE_NAMES_LIST" | tr '\n' '|')
-PRIVATE_NAMES_ALT="${PRIVATE_NAMES_ALT%|}"
+PRIVATE_NAMES_ALT=""
+if [ -n "$PRIVATE_NAMES_LIST" ]; then
+  while IFS= read -r _pn_name; do
+    [ -n "$_pn_name" ] || continue
+    PRIVATE_NAMES_ALT="${PRIVATE_NAMES_ALT}|$(_pn_escape_ere "$_pn_name")"
+  done <<< "$PRIVATE_NAMES_LIST"
+  PRIVATE_NAMES_ALT="${PRIVATE_NAMES_ALT#|}"
+fi
 
 PUBLIC_EXCLUDES_LIST=""
 PUBLIC_EXCLUDES_SOURCE=""
@@ -92,27 +124,52 @@ _pe_unresolved_msg() {
 #   `name`   — exact full path, exact basename, or a trailing /name
 _pe_matches() {
   _pe_f="$1"
+  # ⛔ CASE-INSENSITIVE ON PURPOSE (Kimi review 2026-12-04, finding 8). This
+  # machine's default APFS is case-INSENSITIVE, so `docs/CREDENTIALS.JSON` and
+  # `docs/credentials.json` identify ONE worktree file while an exact
+  # comparison matches only one spelling — a reject list with holes in it, on
+  # the credential patterns specifically. Scoped: saved and restored, because
+  # `nocasematch` is a shell-wide option and every other `[[ ]]` in the
+  # sourcing guard expects case-sensitive matching.
+  local _pe_nocase_was_set=0
+  shopt -q nocasematch && _pe_nocase_was_set=1
+  shopt -s nocasematch
   while IFS= read -r _pe_pat; do
     [ -n "$_pe_pat" ] || continue
     case "$_pe_pat" in
       */)
         if [[ "$_pe_f" == "$_pe_pat"* || "$_pe_f" == *"/$_pe_pat"* ]]; then
-          printf '%s\n' "$_pe_pat"; return 0
+          printf '%s\n' "$_pe_pat"
+          [ "$_pe_nocase_was_set" -eq 1 ] || shopt -u nocasematch
+          return 0
         fi
         ;;
-      *[*?]*)
+      # ⛔ `[` IS IN THE DISPATCH CLASS (Kimi review 2026-12-04, finding 6).
+      # The class was `*[*?]*`, which recognises only `*` and `?`, so a bracket
+      # pattern such as `[ab].secret` fell through to the bare-name branch and
+      # was compared as a LITERAL filename — matching nothing. Bash's own
+      # pattern matching would have handled it correctly had dispatch reached
+      # here. ANTICIPATORY against today's list, which uses no bracket
+      # patterns: the hole is in the matcher, not in the data, so adding a
+      # bracket pattern tomorrow would have silently done nothing.
+      *[*?[]*)
         # shellcheck disable=SC2053
         if [[ "$_pe_f" == $_pe_pat || "${_pe_f##*/}" == $_pe_pat ]]; then
-          printf '%s\n' "$_pe_pat"; return 0
+          printf '%s\n' "$_pe_pat"
+          [ "$_pe_nocase_was_set" -eq 1 ] || shopt -u nocasematch
+          return 0
         fi
         ;;
       *)
         if [[ "$_pe_f" == "$_pe_pat" || "${_pe_f##*/}" == "$_pe_pat" || "$_pe_f" == *"/$_pe_pat" ]]; then
-          printf '%s\n' "$_pe_pat"; return 0
+          printf '%s\n' "$_pe_pat"
+          [ "$_pe_nocase_was_set" -eq 1 ] || shopt -u nocasematch
+          return 0
         fi
         ;;
     esac
   done <<< "$PUBLIC_EXCLUDES_LIST"
+  [ "$_pe_nocase_was_set" -eq 1 ] || shopt -u nocasematch
   return 1
 }
 
