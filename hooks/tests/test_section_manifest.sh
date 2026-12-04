@@ -125,6 +125,51 @@ else
       "the literal 'input-set=0' in the output" "$out"
 fi
 
-rm -rf "$F1" "$F2" "$F3" "$F4"
+# ---------------------------------------------------------------- case 5
+# REVIEW FINDING 5 (Kimi, 2026-12-04; MEDIUM, OPEN) — a TILDE fence hides a
+# real H2. The toggle matched only '```'*, so it ignored both `~~~` lines and
+# treated the backtick line between them as an OPENING fence, staying in_fence
+# through the heading that follows. Markdown reads it the other way: `~~~`
+# opens, the backtick line is content inside it, the second `~~~` closes, and
+# `## Undeclared` is a genuine undeclared H2.
+F5="$(mkfixture '# Title
+
+## Permitted one
+
+~~~
+```
+~~~
+## Undeclared
+')"
+staged="$(git -C "$F5" diff --cached --name-only)"
+[[ "$staged" == *'README.md'* ]] || fatal "fixture did not stage README.md: $staged"
+out="$(run_arm "$F5")"; rc=$?
+if [[ $rc -ne 0 && "$out" == *'Undeclared'* ]]; then
+  ok 'a tilde fence does not hide a real undeclared heading'
+else
+  bad 'a tilde fence does not hide a real undeclared heading' "$rc" \
+      "non-zero rc and the heading 'Undeclared' named" "$out"
+fi
+
+# ---------------------------------------------------------------- case 6
+# REVIEW FINDING 4 (MEDIUM, OPEN) — an unresolvable conf disabled the arm
+# silently. sc_headings returned an empty manifest, the arm read that as "this
+# surface has no declared manifest" and skipped every path, exiting 0. A gate
+# that never fired is not a gate that passed, and at the exit code the two are
+# identical. The surface here carries a heading that IS undeclared, so a clean
+# pass can only mean the arm graded nothing.
+F6="$(mkfixture '# Title
+
+## Undeclared
+')"
+out="$(SC_CONF="$F6/_config/does-not-exist.conf" /bin/bash "$ARM" "$F6" 2>&1)"; rc=$?
+if [[ $rc -eq 2 && "$out" == *'conf'* ]]; then
+  ok 'an unresolvable surface conf refuses to grade instead of skipping'
+else
+  bad 'an unresolvable surface conf refuses to grade instead of skipping' "$rc" \
+      "rc=2 and the conf named as unresolved, never a clean exit 0" "$out"
+fi
+
+rm -rf "$F1" "$F2" "$F3" "$F4" "$F5" "$F6"
 printf '\n%s passed, %s failed\n' "$PASSED" "$FAILED"
 [[ $FAILED -eq 0 ]]

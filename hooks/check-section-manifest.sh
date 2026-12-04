@@ -29,7 +29,12 @@ fi
 # sc_staged_set writes `input-set=N` to stderr itself, so the arm's own output
 # always carries the input set — a gate that never fired is not a gate that
 # passed, and the exit code cannot tell them apart.
-staged="$(sc_staged_set "$top")"
+sc_require_conf 'check-section-manifest' || exit 2
+
+if ! staged="$(sc_staged_set "$top")"; then
+  printf 'check-section-manifest: could not enumerate the staged set — refusing to grade\n' >&2
+  exit 2
+fi
 
 violations=0
 
@@ -41,13 +46,25 @@ while IFS= read -r path; do
 
   blob="$(git -C "$top" show ":$path" 2>/dev/null)" || continue
 
-  in_fence=0
+  # ⛔ THE OPENING DELIMITER IS REMEMBERED, NOT JUST THE FACT OF BEING IN A
+  # FENCE (Kimi review 2026-12-04, finding 5). A boolean toggle keyed on
+  # '```' only ignored every `~~~` line and treated a backtick line BETWEEN
+  # two of them as an opening fence, staying "inside" through the heading that
+  # followed. Markdown reads it the other way round: `~~~` opens, the backtick
+  # line is content within it, the second `~~~` closes, and the next `## ` is
+  # a genuine undeclared heading. A fence closes only on its OWN delimiter.
+  fence_delim=''
   while IFS= read -r line; do
-    if [[ "$line" == '```'* ]]; then
-      if [[ $in_fence -eq 0 ]]; then in_fence=1; else in_fence=0; fi
+    if [[ "$line" == '```'* || "$line" == '~~~'* ]]; then
+      this_delim="${line:0:3}"
+      if [[ -z "$fence_delim" ]]; then
+        fence_delim="$this_delim"
+      elif [[ "$this_delim" == "$fence_delim" ]]; then
+        fence_delim=''
+      fi
       continue
     fi
-    [[ $in_fence -eq 1 ]] && continue
+    [[ -n "$fence_delim" ]] && continue
     [[ "$line" == '## '* ]] || continue
 
     heading="${line#\#\# }"

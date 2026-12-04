@@ -19,11 +19,37 @@ SC_CONF="${SC_CONF:-$_sc_here/../../_config/surface-contract.conf}"
 
 SC_SURFACES=''
 SC_CONF_OK=0
+# ⛔ SC_CONF_OK TRACKS THE READ, NOT THE EXISTENCE (Kimi review 2026-12-04,
+# finding 4). It used to be set unconditionally inside the `-f` branch, so an
+# existing but UNREADABLE conf produced an empty SC_SURFACES with OK=1 — a
+# library reporting that it had resolved a contract it had not read. grep
+# returns 1 for "no lines selected", which a comments-only conf legitimately
+# produces, and >1 for a real read failure; only the latter is a failure.
 if [[ -f "$SC_CONF" ]]; then
   # Strip comments and blank lines; keep declaration order.
   SC_SURFACES="$(/usr/bin/grep -vE '^[[:space:]]*(#|$)' "$SC_CONF")"
-  SC_CONF_OK=1
+  _sc_read_rc=$?
+  if [[ $_sc_read_rc -le 1 ]]; then
+    SC_CONF_OK=1
+  else
+    SC_SURFACES=''
+    printf 'surface-contract: could not read %s (grep rc=%s)\n' "$SC_CONF" "$_sc_read_rc" >&2
+  fi
 fi
+
+# sc_require_conf — callers that cannot grade without a contract call this and
+# exit on its status. An arm with no contract must REFUSE, never skip: a gate
+# that never fired is not a gate that passed, and at the exit code the two are
+# identical. Both surface arms used to `continue` past every path in exactly
+# that state and exit 0.
+sc_require_conf() {
+  if [[ "$SC_CONF_OK" -ne 1 ]]; then
+    printf '%s: the surface conf did not resolve (SC_CONF=%s) — refusing to grade\n' \
+      "${1:-surface-contract}" "$SC_CONF" >&2
+    return 2
+  fi
+  return 0
+}
 
 # sc_resolve — exact first-field comparison, never a pattern match. A regex
 # or `grep -F 'README.md|'` would also match `dashboard/README.md|`: the
@@ -87,8 +113,21 @@ sc_staged_set() {
     printf 'sc_staged_set: not a git repository: %s\n' "$repo" >&2
     return 2
   fi
-  local set_ n
+  local set_ n rc
+  # ⛔ A FAILED `git diff` IS NOT AN EMPTY STAGED SET (Kimi review 2026-12-04,
+  # finding 7). The status was discarded, so an unreadable index yielded an
+  # empty set, reported `input-set=0`, and every caller read that as "nothing
+  # is staged" and passed clean. A zero-size corpus is the result a close
+  # cascade is LOOKING for, so it passes affirmatively and no zero-keyed
+  # tripwire fires. Measured: a directory in place of the index file produced
+  # `input-set=0` and rc=0 on a surface that was over its block bound.
   set_="$(git -C "$top" diff --cached --diff-filter=ACMTR --name-only)"
+  rc=$?
+  if [[ $rc -ne 0 ]]; then
+    printf 'sc_staged_set: git diff --cached failed in %s (rc=%s) — refusing to report a staged set\n' \
+      "$top" "$rc" >&2
+    return 2
+  fi
   n=0
   if [[ -n "$set_" ]]; then
     n="$(printf '%s\n' "$set_" | /usr/bin/grep -c '')"

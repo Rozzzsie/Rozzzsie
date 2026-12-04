@@ -40,6 +40,19 @@ newrepo() {
 addconf() { printf '%s\n' "$2" >> "$1/_config/surface-contract.conf"; }
 run_arm() { SC_CONF="$1/_config/surface-contract.conf" /bin/bash "$ARM" "$1" 2>&1; }
 
+# A repo whose single declared surface is deliberately OVER its block bound.
+# Used by the cases that assert an arm REFUSED to grade: if such a case passes
+# clean, the only possible explanation is that nothing was graded.
+mkfixture_over() {
+  local d
+  d="$(newrepo)"
+  [ -n "$d" ] || fatal "newrepo returned nothing"
+  addconf "$d" 'over.md|words|100|85'
+  repeat 150 word > "$d/over.md"
+  git -C "$d" add over.md
+  printf '%s\n' "$d"
+}
+
 # ---------------------------------------------------------------- case 1
 # Under the warn line: passes SILENTLY. The arm's own input-set line is on
 # stderr and is not "noise" for this purpose, so stdout is what must be quiet.
@@ -124,7 +137,43 @@ else
       "rc=0, 'past the warn line' present, 'over its declared bound' ABSENT" "$out"
 fi
 
-rm -rf "$R5"
+# ---------------------------------------------------------------- case 6
+# REVIEW FINDING 4 (Kimi, 2026-12-04; MEDIUM, OPEN) — an unresolvable conf
+# disabled the arm silently. sc_resolve returned non-zero, the arm suppressed
+# its diagnostic and ran `continue`, so every surface was skipped and the arm
+# exited 0. The fixture surface here is deliberately OVER its block bound, so
+# a clean pass can only mean the arm graded nothing.
+R6="$(mkfixture_over)"
+out="$(SC_CONF="$R6/_config/does-not-exist.conf" /bin/bash "$ARM" "$R6" 2>&1)"; rc=$?
+if [[ $rc -eq 2 && "$out" == *'conf'* ]]; then
+  ok 'an unresolvable surface conf refuses to grade instead of skipping'
+else
+  bad 'an unresolvable surface conf refuses to grade instead of skipping' "$rc" \
+      "rc=2 and the conf named as unresolved, never a clean exit 0" "$out"
+fi
+
+# ---------------------------------------------------------------- case 7
+# REVIEW FINDING 7 (MEDIUM, OPEN) — an operational git failure became a
+# flattering MEASUREMENT rather than an error. Without pipefail, a failed
+# `git show` left `wc -w` counting an empty stream, so `measured` was "0":
+# not empty, so an emptiness check could not see it, and comfortably under
+# every bound, so the surface passed as small.
+#
+# ⚠️ SCOPE, stated rather than implied: this case breaks the INDEX, so it
+# exercises the enumeration path. The `git show` path is covered by pipefail
+# and by the measurement's own status check, which this suite does not isolate
+# — that arm is UNTESTED here, not verified.
+R7="$(mkfixture_over)"
+mkdir -p "$R7/badindex"   # a DIRECTORY where git expects an index file
+out="$(GIT_INDEX_FILE="$R7/badindex" SC_CONF="$R7/_config/surface-contract.conf" /bin/bash "$ARM" "$R7" 2>&1)"; rc=$?
+if [[ $rc -ne 0 && "$out" != *'input-set=0'* ]]; then
+  ok 'a broken index refuses to grade instead of measuring zero'
+else
+  bad 'a broken index refuses to grade instead of measuring zero' "$rc" \
+      "non-zero rc and NO 'input-set=0' claim, never a clean pass on a zero measurement" "$out"
+fi
+
+rm -rf "$R5" "$R6" "$R7"
 rm -rf "$R1" "$R2" "$R3" "$R4"
 printf '\n%s passed, %s failed\n' "$PASSED" "$FAILED"
 [[ $FAILED -eq 0 ]]

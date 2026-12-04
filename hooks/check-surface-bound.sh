@@ -21,6 +21,13 @@
 # Usage: check-surface-bound.sh [repo-dir]
 
 set -u
+# ⛔ pipefail IS LOAD-BEARING HERE (Kimi review 2026-12-04, finding 7). The
+# measurements below are `git show | wc`, and without it a failed `git show`
+# leaves `wc` counting an empty stream: the result is "0", which is not empty
+# — so an emptiness check cannot see it — and is comfortably under every
+# bound, so the surface passes as small. An operational failure became a
+# flattering MEASUREMENT rather than an error.
+set -o pipefail
 
 _csb_here="$(dirname "${BASH_SOURCE[0]}")"
 # shellcheck source=/dev/null
@@ -32,7 +39,14 @@ if ! top="$(git -C "$repo" rev-parse --show-toplevel 2>/dev/null)"; then
   exit 2
 fi
 
-staged="$(sc_staged_set "$top")"
+sc_require_conf 'check-surface-bound' || exit 2
+
+# A failed staged-set enumeration is propagated, never read as "nothing
+# staged" (Kimi review 2026-12-04, finding 7).
+if ! staged="$(sc_staged_set "$top")"; then
+  printf 'check-surface-bound: could not enumerate the staged set — refusing to grade\n' >&2
+  exit 2
+fi
 
 violations=0
 
