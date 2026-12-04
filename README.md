@@ -22,8 +22,6 @@ Nine agents. Thirteen protocols (P1–P10 + sub-protocols P1B/P2B/P3B for Codex 
 
 ### The Crew
 
-![The Crew](assets/the-crew.png)
-
 **Brindle** — companion. Cosmetic only; reacts to events, doesn't help with tasks.
 
 **Codex** — secondary validator. Invoked for pair programming, rescue after failure loops, and adversarial code review.

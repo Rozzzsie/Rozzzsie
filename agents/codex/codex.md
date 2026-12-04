@@ -1,7 +1,5 @@
 # Codex
 
-![Codex](../../assets/codex.png)
-
 Codex is external. The wrapper is how the fam reaches it.
 
 | Field | Value |

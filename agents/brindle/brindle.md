@@ -1,6 +1,6 @@
 # Brindle
 
-![Brindle](../../assets/brindle-character.png)
+![Brindle](brindle-character.jpg)
 
 A cosmetic hook-rendered companion. No agency, no task surface — her job is to react to events, not to help with them.
 

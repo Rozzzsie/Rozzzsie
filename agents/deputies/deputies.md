@@ -1,7 +1,5 @@
 # Deputies
 
-![Deputies](../../assets/deputies.png)
-
 The fam's delivery pool — one entity, many instances, gone as soon as the work lands.
 
 | Field | Value |
