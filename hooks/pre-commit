@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# pre-commit — the dispatcher. Runs every commit-time arm this repo declares.
+#
+# WHY THIS FILE EXISTS, AND WHAT IT FIXES
+#   For as long as the bound and manifest arms have existed they had NO CALLER.
+#   `.git/hooks/pre-commit` symlinked straight to check-no-private-paths.sh, that
+#   script contains no reference to either arm, `core.hooksPath` was unset, and a
+#   tree-wide sweep for an invoker returned only the arms' own test suites. They
+#   were scripts with tests and nothing that ran them.
+#
+#   Measured on a scratch clone wired exactly as this machine was, 2026-12-04:
+#   a README padded to 3,467 words against a 3,375 block bound COMMITTED, rc=0.
+#   Both arms also BLOCK correctly when driven by hand. That pair is the whole
+#   finding: the arms were right and unreachable.
+#
+#   ⛔ A GATE THAT NEVER FIRED IS NOT A GATE THAT PASSED, and at the exit code the
+#   two are identical. Verifying that a guard RESOLVES and that a guard BEHAVES
+#   says nothing about whether anything REACHES it. That third property needs a
+#   caller, and it needs the caller to be asserted, which is what this file is.
+#
+# ORDER IS DELIBERATE
+#   The confidentiality arm runs FIRST. When one bad commit can trip several
+#   gates, the one whose failure is permanent and outward goes first: a private
+#   path pushed to a public repo cannot be withdrawn, where an over-bound README
+#   is a fold away from fixed.
+#
+#   This file exits with the refusing arm's own status, and names the arm and the
+#   code on stderr. ⚠️ But `git commit` reports 1 for ANY failed hook, so the
+#   distinction survives in the MESSAGE and not in what a caller sees -- do not
+#   read a rc=1 from git as "arm 1 refused".
+#
+# FAILS CLOSED ON A MISSING ARM
+#   An arm that is absent, unreadable or not executable BLOCKS. An absent arm must
+#   never be a silent skip -- that is the same fail-open this file was written to
+#   close, moved one level up. The dispatcher also prints the arms it ran, so a
+#   green commit is distinguishable from a commit where nothing was graded.
+#
+#   ⚠️ KNOWN RESIDUAL, STATED: a FRESH CLONE of this repo has no hooks at all,
+#   because `.git/hooks` is untracked by git's own design. This file is reachable
+#   only once something installs the symlink. It bounds what it can bound.
+#
+# HOW THE ROOT IS RESOLVED, AND THE ONE THAT DID NOT WORK
+#   ⛔ BASH_SOURCE IS THE WRONG INSTRUMENT HERE, and it failed on the first probe.
+#   git invokes this file through `.git/hooks/pre-commit`, so BASH_SOURCE[0] is
+#   that path, `dirname` yields `.git/hooks`, and `cd -P` resolves it happily
+#   because `.git/hooks` is a real directory -- the symlink is the FILE, not its
+#   parent. ROOT came out as `<repo>/.git` and every arm resolved to nothing.
+#
+#   Measured 2026-12-04: that version printed `check-no-private-paths.sh is
+#   missing or unreadable` and refused. ⭐ It blocked for the WRONG REASON while
+#   returning the RIGHT exit code -- indistinguishable from a real refusal at the
+#   status, and readable only in the message. The fail-closed missing-arm branch
+#   below is what made the bug loud instead of a silent skip of all three arms.
+#
+#   So the root is derived by asking git, which cannot be confused by the path
+#   this file was reached through. The private repo's own dispatcher does the
+#   same, and its comment records the identical trap.
+
+set -uo pipefail
+
+if ! ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"; then
+  printf 'pre-commit: `git rev-parse --show-toplevel` failed -- refusing to grade\n' >&2
+  printf '  The root could not be established, so no arm can be located. A commit\n' >&2
+  printf '  graded against an unknown tree is not graded.\n' >&2
+  exit 2
+fi
+
+ARMS=(
+  "hooks/check-no-private-paths.sh"
+  "hooks/check-surface-bound.sh"
+  "hooks/check-section-manifest.sh"
+)
+
+ran=0
+for arm in "${ARMS[@]}"; do
+  path="$ROOT/$arm"
+  if [[ ! -r "$path" ]]; then
+    printf 'pre-commit: %s is missing or unreadable -- refusing to grade this commit\n' "$arm" >&2
+    printf '  An absent arm is not a passing arm. Restore it, or remove it from the\n' >&2
+    printf '  dispatcher deliberately and say so in the commit that removes it.\n' >&2
+    exit 2
+  fi
+  /usr/bin/env -C "$ROOT" bash "$path"
+  rc=$?
+  if [[ $rc -ne 0 ]]; then
+    printf 'pre-commit: %s refused this commit (rc=%s). %s of %s arm(s) had run.\n' \
+      "$arm" "$rc" "$ran" "${#ARMS[@]}" >&2
+    exit "$rc"
+  fi
+  ran=$((ran + 1))
+done
+
+printf 'pre-commit: %s of %s arm(s) ran, all clean (%s)\n' \
+  "$ran" "${#ARMS[@]}" "${ARMS[*]}" >&2
+exit 0
