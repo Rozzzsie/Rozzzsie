@@ -6,7 +6,7 @@ For why CONTEXT lives in two surfaces (private narrative + public sanitized): se
 
 ---
 
-> **Retro cadence anchor — updated 2026-11-30 (P10 #34).** Cycle p34 published; window 2026-11-23 → 2026-11-29; dashboard v3.23 renders `retros/2026-11-30-p34.yaml` by default. Fifteen findings. The quality dial reads 3 of 3, corrected the same day. The ritual dial reads 14 of 17. The incomplete steps are propagation, candidate triage and the closing review.
+> **Retro cadence anchor — updated 2026-12-06 (P10 #35).** Cycle p35; window 2026-11-30 → 2026-12-06; dashboard v3.24 renders `retros/2026-12-06-p35.yaml` by default. Eleven findings. The monthly housekeeping sub-ritual was due and ran. The ritual dial reads 16 of 17, the one incomplete step being propagation — the same single deduction as the two cycles before the last, so the figure is continuous with them rather than a recovery from the last cycle's 14. The quality dial reads 32 of 32 and is a change of method: every record in the window was graded for structure only, verifying no claim inside any of them, so it is not comparable with the prior cycle's three read in full. The cycle's shape is that seven measurements were wrong or unreliable and none returned an error, and its headline finding is that a recurrence count of three was one unfixed cause observed three times.
 
 ## Governance OS state (snapshot 2026-10-03)
 

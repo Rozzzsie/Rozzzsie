@@ -1,0 +1,407 @@
+retro_id: p35
+retro_date: '2026-12-06'
+prior_retro: p34
+schema_version: '1.1'
+window_start: '2026-11-30'
+window_end: '2026-12-06'
+trigger_source: operator instruction, ahead of the overdue flag
+interactive_mode: true
+meta_finding: >-
+  SEVEN MEASUREMENTS FAILED THIS CYCLE AND FOUR OF THEM WERE IN INSTRUMENTS WRITTEN MINUTES
+  EARLIER BY THE AUTHOR READING THEM. None returned an error. Each returned a plausible number:
+  a count one lower than the truth, a pass over an empty input, a thirty-of-thirty-two failure
+  rate from a rule nobody had written down, a zero from a pattern that could not see how the
+  thing it looked for is actually called. The common fix was never a better pattern. It was to
+  take one fact known about the object WITHOUT the instrument and look for the contradiction:
+  eighteen headers against seventeen labels, thirty identical failures in a corpus that cannot
+  plausibly be thirty-for-thirty wrong, a record that must exist because another cycle recorded
+  it. Five of the seven were caught that way, and the prior cycle's published remedy for one of
+  them was followed exactly and still missed, because it named the surface form it had seen.
+findings:
+- id: p35-1
+  title: A compression marker promises the full text is kept elsewhere, and that promise decays
+    when the compressed row is annotated again
+  category: enforcement-gap
+  evidence_count: 2
+  source_catchment: a containment check run before deleting anything, rather than after
+  recommendation: Check that every marked row's CURRENT text is present in the archive before
+    treating the marker as permission. Two marked rows failed that check because they had gained
+    corrections after being compressed, so their live text existed nowhere else. Filed as a
+    mechanical check, because the marker is consulted at exactly the moment its subject is about
+    to be deleted.
+  status: executed
+  execution_target_week: '2026-12-06'
+  target_surface: improvement backlog, new row
+  detail_ref: retro artifact section 2
+- id: p35-2
+  title: A standing decision was about to be republished in tighter and more confident language
+    than the record supports
+  category: record-defect
+  evidence_count: 1
+  source_catchment: reading each row in full before compressing it
+  recommendation: Weld a correction into the row's headline before compressing, never after. One
+    row carried a ruling that a later ruling had replaced, with no note of the replacement, so
+    shortening it would have restated a retired rule as current.
+  status: executed
+  execution_target_week: '2026-12-06'
+  target_surface: cross-workspace decision record
+  detail_ref: retro artifact section 2
+- id: p35-3
+  title: A size gate's warning licenses one remedy, and that remedy cannot reach the section the
+    gate measures
+  category: measurement-defect
+  evidence_count: 2
+  source_catchment: measuring the file again after a change that should have moved the figure
+  recommendation: Read a bound's warning as naming a region, not a file. Removing a row from the
+    part the gate does not measure left the measured figure identical to the byte, twice, which
+    settles by measurement something that had been argued from the wording.
+  status: executed
+  execution_target_week: '2026-12-06'
+  target_surface: monthly housekeeping step
+  detail_ref: retro artifact section 2
+- id: p35-4
+  title: A budget check run in its incremental form passed over an empty input and graded nothing
+  category: instrument-defect
+  evidence_count: 1
+  source_catchment: asking what the gate's input set was, not what its exit code said
+  recommendation: Never read a silent-on-success gate as coverage without printing its input set.
+    The incremental form compares only changed records, and on a clean tree there are none, so
+    it passes having looked at nothing. The whole-file form was run instead and then given a
+    control that failed as predicted.
+  status: executed
+  execution_target_week: '2026-12-06'
+  target_surface: monthly housekeeping step
+  detail_ref: retro artifact section 2
+- id: p35-5
+  title: One measurement failed in opposite directions ninety seconds apart, and both wrong
+    answers looked plausible
+  category: instrument-defect
+  evidence_count: 2
+  source_catchment: a fact known about the data without the instrument
+  recommendation: Use the consumer's own predicate, not a pattern of your own. The first attempt
+    searched the wrong level of the structure and returned nothing; the fixed version matched the
+    word anywhere in the text and returned five. The field-anchored form the governing document
+    itself specifies returned one, and three controls confirmed it. The finding built on the
+    wrong number was withdrawn before it was filed.
+  status: executed
+  execution_target_week: '2026-12-06'
+  target_surface: retrospective measurement
+  detail_ref: retro artifact section 2
+- id: p35-6
+  title: The prior cycle's remedy said to match the whole label, decimals included, and it still
+    missed a label ending in a letter
+  category: instrument-defect
+  evidence_count: 1
+  source_catchment: eighteen headers against seventeen distinct labels, an internal contradiction
+  recommendation: A remedy names the surface form its author had seen. Count the headers and the
+    labels and require them to agree, rather than trusting any one pattern. With the letter
+    suffix included the figure matches the prior cycle exactly, so nothing drifted and the
+    published number stands.
+  status: executed
+  execution_target_week: '2026-12-06'
+  target_surface: this sidecar, enforcement_coverage block
+  detail_ref: retro artifact section 2
+- id: p35-7
+  title: A grading rule the author invented failed thirty of thirty-two records identically, and
+    the shape was the tell
+  category: instrument-defect
+  evidence_count: 2
+  source_catchment: reading the shape of the failures before reading their count
+  recommendation: Derive the criteria from the artifact's own vocabulary. The section the rule
+    demanded appears in four of sixty-two records, so it was never required; and the evidence
+    length was measured after the wrong colon, so four more records were called thin when they
+    were not. Both defects made the subject look worse, which is the direction nobody questions.
+  status: executed
+  execution_target_week: '2026-12-06'
+  target_surface: retrospective measurement
+  detail_ref: retro artifact section 4
+- id: p35-8
+  title: A validator invoked by handing its path to an interpreter is invisible to a pattern that
+    expects the script to be the command
+  category: instrument-defect
+  evidence_count: 1
+  source_catchment: a prior cycle's note that the second hook shares one validator
+  recommendation: State the bound with the count. One of the two commit-time hooks returned zero
+    invocations under this cycle's pattern while genuinely running one validator, so the figure
+    is right about the union and silent about that hook. The bound is named here rather than
+    papered over with a wider pattern.
+  status: executed
+  execution_target_week: '2026-12-06'
+  target_surface: this sidecar, enforcement_coverage block
+  detail_ref: retro artifact section 2
+- id: p35-9
+  title: A fifth consulting axis was named on two observations, both from ten weeks earlier
+  category: process-change
+  evidence_count: 2
+  source_catchment: the consultant-health audit's standing watch for an unnamed recurring reframe
+  recommendation: Approved by the operator and recorded with its caveat rather than without one.
+    The axis asks whether a decision turns on something a check can verify or on something only
+    the author can attest. The consultant rail has been cold for ten weeks with no calls in this
+    window, so the axis rests on fit and not on frequency.
+  status: approved
+  execution_target_week: '2026-12-06'
+  target_surface: consulting rail, axis set
+  detail_ref: retro artifact section 6
+- id: p35-10
+  title: The count of patterns the learning agent set aside was not recorded, so it cannot be
+    published
+  category: measurement-gap
+  evidence_count: 1
+  source_catchment: reading the proposals surface for this cycle's own numbers
+  recommendation: Published as an explicit blank. Three proposals were authored and all three
+    were ruled on and executed, but nothing on the proposals surface records how many patterns
+    were considered and set aside, which the prior two cycles both carried.
+  status: carried-open
+  execution_target_week: null
+  target_surface: learning-layer proposal surface
+  detail_ref: retro artifact section 7
+- id: p35-11
+  title: Two consecutive cycles re-derived the same audit defect as a new finding, and neither
+    found the open row that had already named both of its symptoms by name
+  category: process-change
+  evidence_count: 3
+  source_catchment: a novelty sweep run against the improvement backlog rather than the status
+    surface alone
+  recommendation: >-
+    Sweep the backlog, not only the status surface, before filing any hook-health finding. An
+    open row filed fifty-six days ago already names both symptoms seen this cycle, by hook name,
+    and already carries one later cycle's watch entry recording the same pair. The prior cycle
+    published one of them as its own counted defect; this cycle was drafting a fresh row and
+    found the existing one only because the sweep reached the backlog. So the apparent third
+    recurrence is ONE unfixed producer observed three times, not three independent observations,
+    and a step that re-measures hook health every cycle will keep manufacturing that count until
+    the producer ships. Nothing new was filed. The existing row was annotated instead, with the
+    one genuinely new measurement: the blind spot is four hooks wide, not one. Four send every
+    record to an outcome the audit does not recognise and seven send more than half, which argues
+    for the per-hook map the row's own remedy already proposes over any widening of the shared
+    sets. The harm is also worse than a blank rate, because the quiet flag is computed from
+    recognised outcomes alone, so a hook firing four hundred and forty-eight times in the window
+    is reported as quiet. One NEW row was filed, and it is for the ritual gap rather than the
+    audit defect: the hook-health step is to sweep the backlog by subject and by hook name before
+    recording a finding, and to annotate an existing row rather than open a second one. Amending
+    the step was deliberately not done in-cycle, because the step being amended is the one this
+    session was executing.
+  status: executed
+  execution_target_week: '2026-12-06'
+  target_surface: improvement backlog, one existing row annotated and one new row for the ritual gap
+  detail_ref: retro artifact, hook health
+proposal_backlog:
+  authored_this_cycle: 3
+  deferred_this_cycle: null
+  notes: Three proposals were authored, all three were ruled on, and all three were executed in
+    this cycle rather than deferred, which is a change from the prior two cycles.
+    One shipped only as far as the mechanism allows and its remainder is filed as a backlog row
+    with both options on it. The count of patterns considered and set aside is an explicit blank
+    because this cycle's proposals surface does not record it.
+hook_health:
+  silent_hooks_observed: 2
+  absent_hooks_observed: 0
+  audit_instrument_defects_found: 1
+  enforcement_flips_verified_this_cycle: 0
+  notes: >-
+    These are the audit's flags, not confirmed failures. Two hooks are flagged quiet, one of
+    them the subagent-return fence whose raw error rows are all matched to context compaction by
+    the audit itself, which an existing item covers. No expected hook was missing from the log
+    this window, where the prior cycle had one. The counted audit defect is the same unfixed one
+    the prior cycle named, and it is WIDER THAN EITHER CYCLE HAD MEASURED: the prior cycle named
+    one hook whose two outcomes the audit does not recognise, and a count made this cycle finds
+    FOUR hooks routing every record to that unrecognised column and seven routing more than half.
+    It is one defect — the audit's outcome vocabulary — and the population it blinds was
+    under-stated, so it is counted once and restated here rather than recounted. ⛔ AND THE HARM
+    IS WORSE THAN RATES SAYING NOTHING: the hook the prior cycle named fires four hundred and
+    forty-eight times in the window and is FLAGGED QUIET, because the flag is computed from
+    recognised outcomes and it has none. That is a FALSE FLAG on a working hook, not a blank, and
+    it is the one of the two quiet flags above that is an instrument artefact. One hook also shows
+    a one-in-five error rate, and that is the SAME defect from the other direction rather than a
+    separate follow-up: the word that hook writes for a declined no-op sits in the audit's error
+    set on the strength of two unrelated hooks. ⛔ BOTH ARMS, AND BOTH HOOKS BY NAME, WERE ALREADY
+    ON AN OPEN ROW FILED FIFTY-SIX DAYS AGO, WHICH ALSO CARRIES A LATER CYCLE'S WATCH ENTRY
+    RECORDING THE SAME PAIR. Neither this cycle nor the prior one found it before re-deriving it.
+    Nothing new was filed; the existing row was annotated with the width measurement. No
+    enforcement flip came due in this window.
+discipline_metrics:
+  ritual_steps_defined: 17
+  ritual_steps_completed: 16
+  notes: >-
+    Seventeen steps are counted as defined, on the prior cycle's stated method: the protocol's own
+    list says sixteen because it omits the fold step, and an existing item covers that gap. The
+    completed figure is sixteen of seventeen, written at the publishing step once every step
+    except the push was a past fact. The single deduction is the propagation step: two promotions
+    shipped, but roughly fifteen captures banked this cycle were carried rather than routed, so
+    required work was deferred and that step does not count as complete. Every other step ran,
+    including the closing brief and the candidate triage, both of which the prior cycle deducted.
+    Quality records: all
+    thirty-two in-window records were graded, and all thirty-two pass. That is a CHANGE OF METHOD
+    and the two cycles are not comparable: the prior cycle read three records in full and checked
+    their claims, where this cycle checks every record for structure only — the mandated sections,
+    the three fields of the discipline summary, and a floor on the length of each cited
+    justification. It does not verify a single claim inside them. The grading rule was wrong twice
+    before it was right, and both wrong versions made the records look worse: the first demanded a
+    section that appears in four of sixty-two records and failed thirty of thirty-two, the second
+    measured justification length after the wrong punctuation and failed four. The criteria were
+    then derived from the records' own headings and a control was run with its expected failures
+    stated in advance, which came back exactly as predicted. Marker figures come from the tally
+    script and count graded turns, not responses: thirty-six missed of three hundred and
+    ninety-six. The two hundred and fifty-six blocking fires are hook fires and not missed turns,
+    because one turn can be graded many times. Monthly housekeeping was due, because the prior
+    cycle fell in an earlier calendar month, and it ran before the artifact was written. Its own
+    acceptance check was unmet on one arm when the pass began and is met now: the growing surface
+    it measures was over its warning band, the operator authorised a fold, twelve standing
+    decisions were compressed with their full text moved to the archive, and the gate's owner now
+    returns the below-band reading. Some figures describe the moment they were taken and have
+    moved since.
+  monthly_subritual_due: true
+  monthly_subritual_completed: true
+  quality_gate_traces_sampled: 32
+  quality_gate_traces_passing: 32
+  response_marker_missed_turns: 36
+  response_marker_graded_turns: 396
+  response_marker_blocking_fires: 256
+  response_marker_miss_rate: 0.09
+  response_marker_measured_at: step 9, before the closing commits
+latency_observations:
+  source: .claude/session-start-latency.log
+  window_session_count: 211
+  median_first_tool_latency_sec: 18
+  p95_first_tool_latency_sec: 180
+  max_first_tool_latency_sec: 3419
+  threshold_violations: 16
+fam_dispatch_distribution:
+  learning_agent: 2
+  adversarial_reviewer: 10
+  consultant: 3
+  external_validator: 21
+  notes: >-
+    These figures count agent calls and validator launches found in the main workspace's own
+    session records. They do not include sessions recorded elsewhere or work sent to a separate
+    session, so they do not show all delegated work. The external-validator figure counts launch
+    attempts, which can include retries and refused runs, and all twenty-one went to the default
+    validator; the second-ranked one was launched zero times, which is the standing ruling working
+    as intended rather than an absence. Validator figures from before cycle seventeen came from an
+    older counter and are probably too high; they have not been changed, so the series is not
+    uniform across that cycle. The consultant figure is three calls, all of them inside this
+    retrospective's own measurement, and the consulting rail itself has not been invoked for ten
+    weeks.
+defect_ledger:
+  open_total: 216
+  live: 213
+  parked: 3
+  age_under_7d: 34
+  age_7_to_29d: 66
+  age_30d_plus: 116
+  age_undated: 0
+  median_age_days: 36
+  max_age_days: 134
+  measured_at: '2026-12-06'
+  measured_from: the state file at the last commit of the window, read through the startup card's
+    own extractor
+  notes: Every one of the two hundred and sixteen rows carries a date in its own label, so nothing
+    is undated and no age is inferred from body text. The row count agrees with a second,
+    independent check made the same evening while retiring a resolved row, which is why it is
+    published rather than merely computed. Open rows rose from one hundred and ninety-one to two
+    hundred and sixteen. Rows aged thirty days or more rose from one hundred and nine to one
+    hundred and sixteen. The median age fell sharply, from seventy-one days to thirty-six, and
+    that fall does not show that old rows are being closed faster — the number of newer rows grew,
+    which pulls the middle of the distribution down while the old tail is still there.
+improvement_backlog:
+  total: 429
+  open: 199
+  done: 218
+  parked: 12
+  open_ready: 147
+  open_decision_gated: 50
+  open_upstream_blocked: 2
+  notes: Measured at the last commit of the window, by the same method as the prior cycle, whose
+    four hundred and ten total, one hundred and eighty-eight open and two hundred and ten done are
+    therefore comparable. Ready comes from the backlog tool's own function. Decision-gated means
+    any open item with a gate written on it, whether or not it needs a decision. Upstream-blocked
+    means an open item with no gate that is not ready. The three groups were checked to add up to
+    the open total rather than assumed to.
+enforcement_coverage:
+  arms_built: 22
+  arms_armed: 6
+  arms_with_written_exit_criteria: null
+  arms_with_falsifiable_exit: null
+  arms_declared_permanent: null
+  checks_enumerated: 18
+  checks_with_written_exit_criteria: null
+  checks_unit: distinct stop-gate numbered check labels
+  checks_unit_note: Eighteen headers carrying eighteen distinct labels, reproducing the prior
+    cycle's corrected figure independently. This cycle's first pattern returned seventeen, because
+    the prior cycle's remedy said to match the whole label including decimals and one label ends
+    in a letter instead. Counting the headers and the labels and requiring them to agree is what
+    found it.
+  arms_unit: distinct validator scripts run by the two commit-time hooks
+  arms_unit_note: 'Both columns reproduce the prior cycle exactly, by the same method, measured
+    independently: twenty-two distinct scripts are run and six of them run on every non-empty
+    commit in the main hook unless an earlier check stops it first. Nothing was added or removed
+    in the window. Ten of the other sixteen sit behind a condition on which files are in the
+    commit and nine behind some other condition. ONE BOUND IS NAMED RATHER THAN HIDDEN: the second
+    hook returned zero invocations under this cycle''s pattern, because it hands its validator''s
+    path to an interpreter rather than running the script directly. It genuinely runs one, which
+    is already inside the twenty-two, so the union is right and that hook''s own count is not
+    measured here.'
+  measured_at: '2026-12-06'
+  measured_from: the two commit-time hooks and the stop gate's check headers at the last commit of
+    the window
+  notes: Armed means the script runs, not that it finds something to check. Exit criteria were not
+    measured and stay blank.
+instrument_liveness:
+  silent_failures_observed: 7
+  caught_by_control: 1
+  caught_by_review: 1
+  caught_by_contradiction: 5
+  notes: 'Classified by hand, and the three groups add up to seven with nothing left over. These
+    are wrong or unreliable measurements found while preparing this retrospective, four of them in
+    instruments written minutes earlier by the person reading their output. By control: the
+    containment check that showed a compression marker''s promise had decayed. By review: a length
+    measurement taken after the wrong punctuation, found by reading one of the records it had
+    flagged. By contradiction, five: a pass over an empty input, a search that failed in both
+    directions, a label count one lower than the number of headers, a grading rule that failed
+    thirty of thirty-two records identically, and a hook reporting zero validators while another
+    cycle''s record says it runs one. None of the seven showed up as an error. ONE FURTHER WRONG
+    MEASUREMENT WAS FOUND AND IS DELIBERATELY NOT COUNTED HERE: the weekly audit flags a hook that
+    fires hundreds of times as quiet. It shares its producer with the audit defect already counted
+    in the hook-health block, and counting it in both would make one unfixed producer read as two
+    independent observations. It is recorded as its own finding instead.'
+detection_provenance:
+  caught_by_control: 2
+  caught_by_operator: 1
+  caught_by_accident: 0
+  instrumented_from: p18
+  status: measured
+  relation_to_detection_source_distribution: Same question, different population; read the two
+    together or neither. This block grades the findings in this retro in three buckets. The
+    distribution block grades capture entries across the window in its own buckets. The
+    vocabularies are not mapped, the denominators differ by construction, and the two will not sum.
+  notes: Two findings were caught by a mandated check rather than by noticing. One was the
+    containment check on a compression marker, run before anything was deleted. The other was the
+    novelty sweep owed before filing a new row, which found an open row fifty-six days old already
+    naming both symptoms of what was about to be filed as new. The operator caught one, by asking
+    whether the monthly housekeeping was due on a day the session had not registered as one. None
+    was caught by accident. The rest came from contradictions and reviews, which this block does
+    not grade.
+detection_source_distribution:
+  source: the capture-format caught-by field, read from the learnings corpus
+  learnings_files_scanned: 20
+  entries_in_window: 210
+  entries_since_ship: 210
+  entries_pre_design: 0
+  entries_annotated: 210
+  entries_since_ship_annotated: 210
+  annotation_coverage: 1.0
+  annotation_coverage_basis: entries_since_ship
+  status: measured
+  gate: 26
+  deputy: 17
+  external: 18
+  self: 85
+  rosie: 18
+  contradiction: 46
+  nothing: 0
+  notes: Entries are counted by heading date, and originals and the copies sent to other places
+    are both counted, so a single finding can appear more than once and these figures do not count
+    separate defects. The bucket meaning no check caught the defect reads zero this window, where
+    the prior cycle had three. Every entry carries the field. The self bucket is the largest and
+    depends on each author's own judgement, and the external bucket rose from three to eighteen,
+    most of it one recurring outside source.

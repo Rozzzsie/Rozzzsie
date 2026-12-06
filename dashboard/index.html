@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rozzzsie Governance Dashboard — Retrospective p34</title>
+  <title>Rozzzsie Governance Dashboard — Retrospective p35</title>
   <link rel="stylesheet" href="assets/dashboard.css">
 </head>
 <body>
@@ -11,12 +11,12 @@
 
     <header class="hero">
       <div class="hero-eyebrow">Rozzzsie Governance Dashboard</div>
-      <h1>Retrospective #p34</h1>
+      <h1>Retrospective #p35</h1>
       <p class="hero-tagline">Evaluation as continuous governing function, not terminal checkpoint.</p>
       <div class="hero-meta">
-        <div><strong>Window</strong> 2026-11-23 → 2026-11-29</div>
+        <div><strong>Window</strong> 2026-11-30 → 2026-12-06</div>
         <div><strong>Mode</strong> interactive</div>
-        <div><strong>Trigger</strong> session-start overdue flag</div>
+        <div><strong>Trigger</strong> operator instruction, ahead of the overdue flag</div>
         <div><strong>Schema</strong> v1.1</div>
       </div>
       <p class="hero-context">
@@ -32,7 +32,7 @@
       <div class="hs-widget">
         
       <div class="hs-headline">
-        <div class="hs-score">56<span class="hs-score-max">/100</span></div>
+        <div class="hs-score">60<span class="hs-score-max">/100</span></div>
         <div class="hs-score-caption">
           <strong>Derived at render, never stored.</strong>
           Composite derived from 5 of 5 intended dials — an unweighted mean over ratios with different denominators and different evidentiary grades. It is an average of what could be measured, not of what matters.
@@ -44,31 +44,31 @@
           <div class="hs-label">Enforcement coverage</div>
           <div class="hs-meter"><span class="hs-bar"><span class="hs-bar-fill">███</span><span class="hs-bar-track">░░░░░░░</span></span></div>
           <div class="hs-pct">27</div>
-          <div class="hs-detail">6/22 arms armed<div class="hs-note">Coverage is measured per ARM and again per CHECK. An arm is a hook; a check is one invariant inside it. Check unit: distinct stop-gate numbered check labels. Arm unit: distinct validator scripts run by the two commit-time hooks. CHANGE OF METHOD IN BOTH COLUMNS. No validator was found to have been turned off. Built: twenty-two different scripts are run, up from twenty for the prior cycle by the same method. Two were added in the window and none was removed. The prior cycle published twenty-one, and the difference of one is unexplained. Armed: six run on every non-empty commit in the main hook, unless an earlier check stops it first. The other sixteen run only when the commit contains certain kinds of files. The prior cycle published eighteen because it counted only three as conditional. Armed was not recounted for that cycle, so the fall from eighteen to six is not a trend. Three of the six check only staged content, so they can run and find nothing to check. One of the sixteen is also used by the second hook, under that hook&#x27;s own conditions. The private retrospective lists all twenty-two by name. Basis: the two commit-time hooks and the stop gate&#x27;s check headers at the last commit inside the window.</div><p class="block-note">Two validators were added in the window, and no stop-gate check was added or removed. Armed means that the script runs, not that it finds something to check. Exit criteria were not measured and stay null.</p></div>
+          <div class="hs-detail">6/22 arms armed<div class="hs-note">Coverage is measured per ARM and again per CHECK. An arm is a hook; a check is one invariant inside it. Check unit: distinct stop-gate numbered check labels. Arm unit: distinct validator scripts run by the two commit-time hooks. Both columns reproduce the prior cycle exactly, by the same method, measured independently: twenty-two distinct scripts are run and six of them run on every non-empty commit in the main hook unless an earlier check stops it first. Nothing was added or removed in the window. Ten of the other sixteen sit behind a condition on which files are in the commit and nine behind some other condition. ONE BOUND IS NAMED RATHER THAN HIDDEN: the second hook returned zero invocations under this cycle&#x27;s pattern, because it hands its validator&#x27;s path to an interpreter rather than running the script directly. It genuinely runs one, which is already inside the twenty-two, so the union is right and that hook&#x27;s own count is not measured here. Basis: the two commit-time hooks and the stop gate&#x27;s check headers at the last commit of the window.</div><p class="block-note">Armed means the script runs, not that it finds something to check. Exit criteria were not measured and stay blank.</p></div>
         </div>
         <div class="hs-row">
           <div class="hs-label">Ritual integrity</div>
-          <div class="hs-meter"><span class="hs-bar"><span class="hs-bar-fill">████████</span><span class="hs-bar-track">░░</span></span></div>
-          <div class="hs-pct">82</div>
-          <div class="hs-detail">14/17 steps<div class="hs-note">Self-attested by the session that ran the ritual. Includes session-close discipline, which is one of the ritual steps rather than a separate score.</div><p class="block-note">Seventeen steps are defined. The protocol&#x27;s own list says sixteen because it leaves out the fold step, and an existing item covers that. Fourteen were completed. Three were not. In propagation, promotions were deferred. In candidate triage, two of the required searches for release conditions were not finished. In the closing review, whether destinations acted on the entries sent to them was not judged. A step counts as incomplete when required work was skipped or deferred. Work that ran with limited coverage counts as complete. That applies to the output review, the learnings review, the session-log audit, the insights audit and the quality-record audit. A rule that required full coverage would give a lower figure. The review of the week&#x27;s work ran as its own step this cycle. Seventy-three files were added, twenty-one of them in deliverable folders. Twelve of those were listed for review. Two were read with long lines cut, ten were searched by keyword, and one of those ten was also read in part. Changed files, private-track work and most internal documents in full were not reviewed. Marker figures count graded turns on UTC dates: thirty-seven missed of three hundred and twenty-three. By local date, it is thirty-four of three hundred. The two sets overlap and must not be added. The four hundred and sixty-one blocking fires are hook fires, not missed turns, because one turn can be checked many times. Three quality records were sampled and all three pass. This was corrected after publication. Both figures were first left blank, although three records had been sampled, because one claim was unconfirmed. Long lines had also been cut during the first reading. The same three records were then read in full, and the claim was confirmed against a record outside the repository. Selected claims were checked against commits and files, and no contradiction was found. Some figures describe the moment a record was written and have changed since. Commands and test runs that left no saved record were not run again, so a pass does not mean every claim was reproduced. Monthly housekeeping was not due. The records reviewed say the last pass ran on 2026-11-01, but that cycle&#x27;s own record was not opened.</p></div>
+          <div class="hs-meter"><span class="hs-bar"><span class="hs-bar-fill">█████████</span><span class="hs-bar-track">░</span></span></div>
+          <div class="hs-pct">94</div>
+          <div class="hs-detail">16/17 steps · monthly sub-ritual completed<div class="hs-note">Self-attested by the session that ran the ritual. Includes session-close discipline, which is one of the ritual steps rather than a separate score.</div><p class="block-note">Seventeen steps are counted as defined, on the prior cycle&#x27;s stated method: the protocol&#x27;s own list says sixteen because it omits the fold step, and an existing item covers that gap. The completed figure is sixteen of seventeen, written at the publishing step once every step except the push was a past fact. The single deduction is the propagation step: two promotions shipped, but roughly fifteen captures banked this cycle were carried rather than routed, so required work was deferred and that step does not count as complete. Every other step ran, including the closing brief and the candidate triage, both of which the prior cycle deducted. Quality records: all thirty-two in-window records were graded, and all thirty-two pass. That is a CHANGE OF METHOD and the two cycles are not comparable: the prior cycle read three records in full and checked their claims, where this cycle checks every record for structure only — the mandated sections, the three fields of the discipline summary, and a floor on the length of each cited justification. It does not verify a single claim inside them. The grading rule was wrong twice before it was right, and both wrong versions made the records look worse: the first demanded a section that appears in four of sixty-two records and failed thirty of thirty-two, the second measured justification length after the wrong punctuation and failed four. The criteria were then derived from the records&#x27; own headings and a control was run with its expected failures stated in advance, which came back exactly as predicted. Marker figures come from the tally script and count graded turns, not responses: thirty-six missed of three hundred and ninety-six. The two hundred and fifty-six blocking fires are hook fires and not missed turns, because one turn can be graded many times. Monthly housekeeping was due, because the prior cycle fell in an earlier calendar month, and it ran before the artifact was written. Its own acceptance check was unmet on one arm when the pass began and is met now: the growing surface it measures was over its warning band, the operator authorised a fold, twelve standing decisions were compressed with their full text moved to the archive, and the gate&#x27;s owner now returns the below-band reading. Some figures describe the moment they were taken and have moved since.</p></div>
         </div>
         <div class="hs-row">
           <div class="hs-label">Instrument liveness</div>
-          <div class="hs-meter"><span class="hs-bar"><span class="hs-bar-fill">██</span><span class="hs-bar-track">░░░░░░░░</span></span></div>
-          <div class="hs-pct">20</div>
-          <div class="hs-detail">1/5 silent failures caught by a control · 1 by review<div class="hs-note">Self-attested. Full dial with a high failure count is the correct reading: the loop held. The count is shown unnormalised. The dial&#x27;s failing arm is a failure caught by REVIEW rather than by an instrument, which scores zero. Its blind spot is stated rather than scored: a silent failure that nothing caught at all is never observed, so it enters neither term.</div><p class="block-note">Classified by hand. These are wrong or unreliable measurements found while preparing this retrospective, some of them in earlier records. The groups add up to four of five because the fifth was caught by the operator, and this block has no group for that. By control: the missed-promotion search, which missed a known case. By contradiction: the check-label count and the validator count, which did not match the published figures. By review: the count of validators that always run, found by reading the conditions around each call. By operator: early totals that ran past the window. None of the five showed up as an error.</p></div>
+          <div class="hs-meter"><span class="hs-bar"><span class="hs-bar-fill">█</span><span class="hs-bar-track">░░░░░░░░░</span></span></div>
+          <div class="hs-pct">14</div>
+          <div class="hs-detail">1/7 silent failures caught by a control · 1 by review<div class="hs-note">Self-attested. Full dial with a high failure count is the correct reading: the loop held. The count is shown unnormalised. The dial&#x27;s failing arm is a failure caught by REVIEW rather than by an instrument, which scores zero. Its blind spot is stated rather than scored: a silent failure that nothing caught at all is never observed, so it enters neither term.</div><p class="block-note">Classified by hand, and the three groups add up to seven with nothing left over. These are wrong or unreliable measurements found while preparing this retrospective, four of them in instruments written minutes earlier by the person reading their output. By control: the containment check that showed a compression marker&#x27;s promise had decayed. By review: a length measurement taken after the wrong punctuation, found by reading one of the records it had flagged. By contradiction, five: a pass over an empty input, a search that failed in both directions, a label count one lower than the number of headers, a grading rule that failed thirty of thirty-two records identically, and a hook reporting zero validators while another cycle&#x27;s record says it runs one. None of the seven showed up as an error. ONE FURTHER WRONG MEASUREMENT WAS FOUND AND IS DELIBERATELY NOT COUNTED HERE: the weekly audit flags a hook that fires hundreds of times as quiet. It shares its producer with the audit defect already counted in the hook-health block, and counting it in both would make one unfixed producer read as two independent observations. It is recorded as its own finding instead.</p></div>
         </div>
         <div class="hs-row">
           <div class="hs-label">Quality gate</div>
           <div class="hs-meter"><span class="hs-bar"><span class="hs-bar-fill">██████████</span><span class="hs-bar-track"></span></span></div>
           <div class="hs-pct">100</div>
-          <div class="hs-detail">3/3 traces passing<div class="hs-note">Small n (3); a sampled rate, not a census.</div></div>
+          <div class="hs-detail">32/32 traces passing<div class="hs-note">Small n (32); a sampled rate, not a census.</div></div>
         </div>
         <div class="hs-row">
           <div class="hs-label">Detection provenance</div>
-          <div class="hs-meter"><span class="hs-bar"><span class="hs-bar-fill">█████</span><span class="hs-bar-track">░░░░░</span></span></div>
-          <div class="hs-pct">50</div>
-          <div class="hs-detail">1 caught by a control · 1 by the operator<div class="hs-note">The outcome metric: did a control catch it, or did the operator? Cannot be backfilled without fabricating attributions. Same question, different population; read the two together or neither. This block grades the findings in this retro in three buckets. The distribution block grades capture entries across the window in its own buckets. The vocabularies are not mapped, the denominators differ by construction, and the two will not sum.</div><p class="block-note">One finding was caught by a control, the missed-promotion search. The operator caught one, the early totals that ran past the window. None was caught by accident. The other findings came from comparisons, reviews and proposals, which this block does not grade. They include the check-label and validator counts, which did not match published figures.</p></div>
+          <div class="hs-meter"><span class="hs-bar"><span class="hs-bar-fill">███████</span><span class="hs-bar-track">░░░</span></span></div>
+          <div class="hs-pct">67</div>
+          <div class="hs-detail">2 caught by a control · 1 by the operator<div class="hs-note">The outcome metric: did a control catch it, or did the operator? Cannot be backfilled without fabricating attributions. Same question, different population; read the two together or neither. This block grades the findings in this retro in three buckets. The distribution block grades capture entries across the window in its own buckets. The vocabularies are not mapped, the denominators differ by construction, and the two will not sum.</div><p class="block-note">Two findings were caught by a mandated check rather than by noticing. One was the containment check on a compression marker, run before anything was deleted. The other was the novelty sweep owed before filing a new row, which found an open row fifty-six days old already naming both symptoms of what was about to be filed as new. The operator caught one, by asking whether the monthly housekeeping was due on a day the session had not registered as one. None was caught by accident. The rest came from contradictions and reviews, which this block does not grade.</p></div>
         </div></div>
       <p class="hs-foot">
         The open-defect count is deliberately absent from this score. A governance system
@@ -85,40 +85,40 @@
           <h3>Defect ledger</h3>
           
       <div class="inv-head">
-        <span class="inv-total">191</span>
+        <span class="inv-total">216</span>
         <span class="inv-total-label">open as measured · <strong>not scored</strong></span>
-        <span class="inv-split">188 live · 3 parked</span>
+        <span class="inv-split">213 live · 3 parked</span>
       </div>
-      <div class="inv-bars"><div class="inv-row"><span class="inv-key">&lt; 7 days</span><span class="inv-bar">█████</span><span class="inv-n">28</span></div><div class="inv-row"><span class="inv-key">7–29 days</span><span class="inv-bar">█████████</span><span class="inv-n">54</span></div><div class="inv-row"><span class="inv-key">30+ days</span><span class="inv-bar">██████████████████</span><span class="inv-n">109</span></div><div class="inv-row"><span class="inv-key">undated</span><span class="inv-bar"></span><span class="inv-n">0</span></div></div>
+      <div class="inv-bars"><div class="inv-row"><span class="inv-key">&lt; 7 days</span><span class="inv-bar">█████</span><span class="inv-n">34</span></div><div class="inv-row"><span class="inv-key">7–29 days</span><span class="inv-bar">██████████</span><span class="inv-n">66</span></div><div class="inv-row"><span class="inv-key">30+ days</span><span class="inv-bar">██████████████████</span><span class="inv-n">116</span></div><div class="inv-row"><span class="inv-key">undated</span><span class="inv-bar"></span><span class="inv-n">0</span></div></div>
       <div class="inv-foot">
-        median age <strong>71d</strong> ·
-        oldest <strong>127d</strong> —
+        median age <strong>36d</strong> ·
+        oldest <strong>134d</strong> —
         the age distribution is the diagnostic here, not the total.
-        Measured 2026-11-29 — a stamped
+        Measured 2026-12-06 — a stamped
         record of that state, not a current count. The board moved during the
         session that measured it.
-        Basis: the state file at the last commit inside the window, read with the startup card&#x27;s own functions.
+        Basis: the state file at the last commit of the window, read through the startup card&#x27;s own extractor.
       </div>
-      <p class="block-note">Ages are counted to the last day of the window, so rows added later are not included. The same script matches all nine of the prior cycle&#x27;s ledger counts and ages when run on the commit that recorded them, so the two cycles can be compared. Open rows rose from one hundred and sixty-two to one hundred and ninety-one. Rows aged thirty days or more went from one hundred and eleven to one hundred and nine. The median age fell from seventy-seven to seventy-one days. The larger number of newer rows lowers the median, so that fall does not show that old rows are being closed faster.</p>
+      <p class="block-note">Every one of the two hundred and sixteen rows carries a date in its own label, so nothing is undated and no age is inferred from body text. The row count agrees with a second, independent check made the same evening while retiring a resolved row, which is why it is published rather than merely computed. Open rows rose from one hundred and ninety-one to two hundred and sixteen. Rows aged thirty days or more rose from one hundred and nine to one hundred and sixteen. The median age fell sharply, from seventy-one days to thirty-six, and that fall does not show that old rows are being closed faster — the number of newer rows grew, which pulls the middle of the distribution down while the old tail is still there.</p>
         </div>
         <div class="band">
           <h3>Improvement backlog</h3>
           
       <div class="bk-head">
-        <span class="bk-total">410</span>
+        <span class="bk-total">429</span>
         <span class="bk-total-label">proposed improvements — lifetime</span>
       </div>
       <div class="bk-split">
-        <span>210 done</span><span>188 open</span><span>12 parked</span>
+        <span>218 done</span><span>199 open</span><span>12 parked</span>
       </div>
-      <div class="bk-axes"><span class="bk-chip"><span class="bk-chip-n">136</span>ready</span><span class="bk-chip"><span class="bk-chip-n">51</span>decision-gated</span><span class="bk-chip"><span class="bk-chip-n">1</span>upstream-blocked</span></div>
-      <div class="bk-flow"><span class="bk-flow-label">this cycle</span><span class="bk-chip"><span class="bk-chip-n">3</span>authored</span><span class="bk-chip"><span class="bk-chip-n">13</span>deferred</span></div>
+      <div class="bk-axes"><span class="bk-chip"><span class="bk-chip-n">147</span>ready</span><span class="bk-chip"><span class="bk-chip-n">50</span>decision-gated</span><span class="bk-chip"><span class="bk-chip-n">2</span>upstream-blocked</span></div>
+      <div class="bk-flow"><span class="bk-flow-label">this cycle</span><span class="bk-chip"><span class="bk-chip-n">3</span>authored</span><span class="bk-chip"><span class="bk-chip-n">—</span>deferred</span></div>
       <div class="bk-foot">
         Scheduling axis is a <strong>derived</strong> view — an item whose status carries an
         unrecognised value is dropped from it silently, so these are a claim about what
-        classified, never about what exists. Reconciled: axes sum to 188, open total 188.
+        classified, never about what exists. Reconciled: axes sum to 199, open total 199.
       </div>
-      <p class="block-note"><strong>Backlog:</strong> Measured at the last commit inside the window. The totals can be compared with the prior cycle&#x27;s three hundred and eighty-five, one hundred and seventy-five open and one hundred and ninety-eight done. The three open groups cannot be compared with its published groups. Ready comes from the backlog tool&#x27;s own function. Decision-gated means any open item with a gate written on it, whether or not it needs a decision. Upstream-blocked means an open item with no gate that is not ready. By this method, the prior cycle had one hundred and twenty-four ready, forty-nine gated and two blocked.</p><p class="block-note"><strong>Proposal flow:</strong> The learning agent counted sixteen patterns, made three proposals and deferred thirteen. The operator ruled on all three proposals. Each is filed and none is built. One is also blocked by a separate hold. The learning agent ran for this retrospective after the window had closed, on evidence from inside it.</p>
+      <p class="block-note"><strong>Backlog:</strong> Measured at the last commit of the window, by the same method as the prior cycle, whose four hundred and ten total, one hundred and eighty-eight open and two hundred and ten done are therefore comparable. Ready comes from the backlog tool&#x27;s own function. Decision-gated means any open item with a gate written on it, whether or not it needs a decision. Upstream-blocked means an open item with no gate that is not ready. The three groups were checked to add up to the open total rather than assumed to.</p><p class="block-note"><strong>Proposal flow:</strong> Three proposals were authored, all three were ruled on, and all three were executed in this cycle rather than deferred, which is a change from the prior two cycles. One shipped only as far as the mechanism allows and its remainder is filed as a backlog row with both options on it. The count of patterns considered and set aside is an explicit blank because this cycle&#x27;s proposals surface does not record it.</p>
         </div>
       </div>
     </section>
@@ -128,26 +128,26 @@
       <div class="tiles">
         
     <div class="tile">
-      <div class="tile-value">15</div>
+      <div class="tile-value">11</div>
       <div class="tile-label">Findings triaged</div>
       
     </div>
     
         
     <div class="tile">
-      <div class="tile-value">8</div>
+      <div class="tile-value">10</div>
       <div class="tile-label">Accepted / shipped</div>
-      <div class="tile-detail">5 executed · 3 approved-queued</div>
+      <div class="tile-detail">9 executed · 1 approved</div>
     </div>
     
     <div class="tile">
-      <div class="tile-value">2</div>
+      <div class="tile-value">0</div>
       <div class="tile-label">Deferred</div>
       
     </div>
     
     <div class="tile">
-      <div class="tile-value">5</div>
+      <div class="tile-value">1</div>
       <div class="tile-label">Carried open</div>
       
     </div>
@@ -159,13 +159,13 @@
     </div>
     
       </div>
-      <p class="velocity-reconcile">buckets sum to 15 · 15 findings triaged</p>
+      <p class="velocity-reconcile">buckets sum to 11 · 11 findings triaged</p>
     </section>
     
     <section>
-      <h2 class="section-title">Governance trend <span class="section-title-suffix">n=32 · retrospectives #3–#34 · #1–#2 predate the sidecar</span></h2>
+      <h2 class="section-title">Governance trend <span class="section-title-suffix">n=33 · retrospectives #3–#35 · #1–#2 predate the sidecar</span></h2>
       <div class="trend-grid">
-        <div class="trend-card"><h3>Checkpoint discipline <span class="trend-card-suffix">missed turns · new series · n=18</span></h3><div class="trend-values"><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">97</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">45</span><span class="trend-arrow">→</span><span class="trend-value">35</span><span class="trend-arrow">→</span><span class="trend-value">50</span><span class="trend-arrow">→</span><span class="trend-value">61</span><span class="trend-arrow">→</span><span class="trend-value">15</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">7</span><span class="trend-arrow">→</span><span class="trend-value">8</span><span class="trend-arrow">→</span><span class="trend-value">5</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">5</span><span class="trend-arrow">→</span><span class="trend-value">14</span><span class="trend-arrow">→</span><span class="trend-value">10</span><span class="trend-arrow">→</span><span class="trend-value">30</span><span class="trend-arrow">→</span><span class="trend-value">37</span></div><svg viewBox="0 0 960 80" class="trend-svg" aria-hidden="true"><polyline points="16.0,70.0 70.6,10.0 125.2,70.0 179.8,42.5 234.4,48.8 288.9,39.4 343.5,32.5 398.1,61.2 452.7,68.1 507.3,66.2 561.9,65.6 616.5,67.5 671.1,68.1 725.6,67.5 780.2,61.9 834.8,64.4 889.4,51.9 944.0,47.5" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="16.0" cy="70.0" r="3.5" fill="var(--accent)" /><circle cx="70.6" cy="10.0" r="3.5" fill="var(--accent)" /><circle cx="125.2" cy="70.0" r="3.5" fill="var(--accent)" /><circle cx="179.8" cy="42.5" r="3.5" fill="var(--accent)" /><circle cx="234.4" cy="48.8" r="3.5" fill="var(--accent)" /><circle cx="288.9" cy="39.4" r="3.5" fill="var(--accent)" /><circle cx="343.5" cy="32.5" r="3.5" fill="var(--accent)" /><circle cx="398.1" cy="61.2" r="3.5" fill="var(--accent)" /><circle cx="452.7" cy="68.1" r="3.5" fill="var(--accent)" /><circle cx="507.3" cy="66.2" r="3.5" fill="var(--accent)" /><circle cx="561.9" cy="65.6" r="3.5" fill="var(--accent)" /><circle cx="616.5" cy="67.5" r="3.5" fill="var(--accent)" /><circle cx="671.1" cy="68.1" r="3.5" fill="var(--accent)" /><circle cx="725.6" cy="67.5" r="3.5" fill="var(--accent)" /><circle cx="780.2" cy="61.9" r="3.5" fill="var(--accent)" /><circle cx="834.8" cy="64.4" r="3.5" fill="var(--accent)" /><circle cx="889.4" cy="51.9" r="3.5" fill="var(--accent)" /><circle cx="944.0" cy="47.5" r="3.5" fill="var(--accent)" /></svg><div class="trend-axis-labels"><span class="trend-axis-label">p17</span><span class="trend-axis-label">p18</span><span class="trend-axis-label">p19</span><span class="trend-axis-label">p20</span><span class="trend-axis-label">p21</span><span class="trend-axis-label">p22</span><span class="trend-axis-label">p23</span><span class="trend-axis-label">p24</span><span class="trend-axis-label">p25</span><span class="trend-axis-label">p26</span><span class="trend-axis-label">p27</span><span class="trend-axis-label">p28</span><span class="trend-axis-label">p29</span><span class="trend-axis-label">p30</span><span class="trend-axis-label">p31</span><span class="trend-axis-label">p32</span><span class="trend-axis-label">p33</span><span class="trend-axis-label">p34</span></div><p class="trend-closed">The 16-cycle rate that preceded this axis was RETRACTED — it counted hook fires, not turns, and no turn denominator is derivable from the record. Its points are retired from this page rather than redrawn beside a different unit; the values remain in the sidecars.</p><p class="trend-note">A count of turns that shipped without the response marker — what was actually measurable, in place of a ratio that was not. One observation is a value, not a trend.</p></div><div class="trend-card"><h3>Proposal authoring <span class="trend-card-suffix">proposals authored / cycle</span></h3><div class="trend-values"><span class="trend-value">0</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">5</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">7</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">—</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">6</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span></div><svg viewBox="0 0 960 80" class="trend-svg" aria-hidden="true"><polyline points="16.0,70.0 45.9,52.9 75.9,27.1 105.8,44.3 135.7,35.7 165.7,61.4 195.6,35.7 225.5,52.9 255.5,44.3 285.4,52.9 315.4,10.0 345.3,44.3 375.2,44.3 405.2,44.3 435.1,44.3 465.0,44.3 495.0,44.3" fill="none" stroke="var(--accent)" stroke-width="2"/><polyline points="554.8,44.3 584.8,44.3 614.7,44.3 644.6,35.7 674.6,18.6 704.5,44.3 734.5,44.3 764.4,52.9 794.3,35.7 824.3,44.3 854.2,52.9 884.1,44.3 914.1,44.3 944.0,44.3" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="16.0" cy="70.0" r="3.5" fill="var(--accent)" /><circle cx="45.9" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="75.9" cy="27.1" r="3.5" fill="var(--accent)" /><circle cx="105.8" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="135.7" cy="35.7" r="3.5" fill="var(--accent)" /><circle cx="165.7" cy="61.4" r="3.5" fill="var(--accent)" /><circle cx="195.6" cy="35.7" r="3.5" fill="var(--accent)" /><circle cx="225.5" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="255.5" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="285.4" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="315.4" cy="10.0" r="3.5" fill="var(--accent)" /><circle cx="345.3" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="375.2" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="405.2" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="435.1" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="465.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="495.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="554.8" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="584.8" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="614.7" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="644.6" cy="35.7" r="3.5" fill="var(--accent)" /><circle cx="674.6" cy="18.6" r="3.5" fill="var(--accent)" /><circle cx="704.5" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="734.5" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="764.4" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="794.3" cy="35.7" r="3.5" fill="var(--accent)" /><circle cx="824.3" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="854.2" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="884.1" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="914.1" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="944.0" cy="44.3" r="3.5" fill="var(--accent)" /></svg><div class="trend-axis-labels"><span class="trend-axis-label">p3</span><span class="trend-axis-label">p4</span><span class="trend-axis-label">p5</span><span class="trend-axis-label">p6</span><span class="trend-axis-label">p7</span><span class="trend-axis-label">p8</span><span class="trend-axis-label">p9</span><span class="trend-axis-label">p10</span><span class="trend-axis-label">p11</span><span class="trend-axis-label">p12</span><span class="trend-axis-label">p13</span><span class="trend-axis-label">p14</span><span class="trend-axis-label">p15</span><span class="trend-axis-label">p16</span><span class="trend-axis-label">p17</span><span class="trend-axis-label">p18</span><span class="trend-axis-label">p19</span><span class="trend-axis-label">p20</span><span class="trend-axis-label">p21</span><span class="trend-axis-label">p22</span><span class="trend-axis-label">p23</span><span class="trend-axis-label">p24</span><span class="trend-axis-label">p25</span><span class="trend-axis-label">p26</span><span class="trend-axis-label">p27</span><span class="trend-axis-label">p28</span><span class="trend-axis-label">p29</span><span class="trend-axis-label">p30</span><span class="trend-axis-label">p31</span><span class="trend-axis-label">p32</span><span class="trend-axis-label">p33</span><span class="trend-axis-label">p34</span></div><div class="trend-annotation"><span class="trend-flat">→ flat</span></div></div><div class="trend-card"><h3>Learning-layer invocations <span class="trend-card-suffix">learning-layer adoption</span></h3><div class="trend-values"><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">5</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">0</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">0</span></div><svg viewBox="0 0 960 80" class="trend-svg" aria-hidden="true"><polyline points="16.0,58.0 45.9,46.0 75.9,22.0 105.8,10.0 135.7,46.0 165.7,34.0 195.6,34.0 225.5,58.0 255.5,46.0 285.4,34.0 315.4,46.0 345.3,46.0 375.2,46.0 405.2,46.0 435.1,46.0 465.0,46.0 495.0,58.0 524.9,46.0 554.8,46.0 584.8,46.0 614.7,46.0 644.6,58.0 674.6,70.0 704.5,58.0 734.5,46.0 764.4,46.0 794.3,58.0 824.3,46.0 854.2,58.0 884.1,46.0 914.1,58.0 944.0,70.0" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="16.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="45.9" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="75.9" cy="22.0" r="3.5" fill="var(--accent)" /><circle cx="105.8" cy="10.0" r="3.5" fill="var(--accent)" /><circle cx="135.7" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="165.7" cy="34.0" r="3.5" fill="var(--accent)" /><circle cx="195.6" cy="34.0" r="3.5" fill="var(--accent)" /><circle cx="225.5" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="255.5" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="285.4" cy="34.0" r="3.5" fill="var(--accent)" /><circle cx="315.4" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="345.3" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="375.2" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="405.2" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="435.1" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="465.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="495.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="524.9" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="554.8" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="584.8" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="614.7" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="644.6" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="674.6" cy="70.0" r="3.5" fill="var(--accent)" /><circle cx="704.5" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="734.5" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="764.4" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="794.3" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="824.3" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="854.2" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="884.1" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="914.1" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="944.0" cy="70.0" r="3.5" fill="var(--accent)" /></svg><div class="trend-axis-labels"><span class="trend-axis-label">p3</span><span class="trend-axis-label">p4</span><span class="trend-axis-label">p5</span><span class="trend-axis-label">p6</span><span class="trend-axis-label">p7</span><span class="trend-axis-label">p8</span><span class="trend-axis-label">p9</span><span class="trend-axis-label">p10</span><span class="trend-axis-label">p11</span><span class="trend-axis-label">p12</span><span class="trend-axis-label">p13</span><span class="trend-axis-label">p14</span><span class="trend-axis-label">p15</span><span class="trend-axis-label">p16</span><span class="trend-axis-label">p17</span><span class="trend-axis-label">p18</span><span class="trend-axis-label">p19</span><span class="trend-axis-label">p20</span><span class="trend-axis-label">p21</span><span class="trend-axis-label">p22</span><span class="trend-axis-label">p23</span><span class="trend-axis-label">p24</span><span class="trend-axis-label">p25</span><span class="trend-axis-label">p26</span><span class="trend-axis-label">p27</span><span class="trend-axis-label">p28</span><span class="trend-axis-label">p29</span><span class="trend-axis-label">p30</span><span class="trend-axis-label">p31</span><span class="trend-axis-label">p32</span><span class="trend-axis-label">p33</span><span class="trend-axis-label">p34</span></div><div class="trend-annotation"><span class="trend-down">↓ slowing</span></div></div>
+        <div class="trend-card"><h3>Checkpoint discipline <span class="trend-card-suffix">missed turns · new series · n=19</span></h3><div class="trend-values"><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">97</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">45</span><span class="trend-arrow">→</span><span class="trend-value">35</span><span class="trend-arrow">→</span><span class="trend-value">50</span><span class="trend-arrow">→</span><span class="trend-value">61</span><span class="trend-arrow">→</span><span class="trend-value">15</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">7</span><span class="trend-arrow">→</span><span class="trend-value">8</span><span class="trend-arrow">→</span><span class="trend-value">5</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">5</span><span class="trend-arrow">→</span><span class="trend-value">14</span><span class="trend-arrow">→</span><span class="trend-value">10</span><span class="trend-arrow">→</span><span class="trend-value">30</span><span class="trend-arrow">→</span><span class="trend-value">37</span><span class="trend-arrow">→</span><span class="trend-value">36</span></div><svg viewBox="0 0 960 80" class="trend-svg" aria-hidden="true"><polyline points="16.0,70.0 67.6,10.0 119.1,70.0 170.7,42.5 222.2,48.8 273.8,39.4 325.3,32.5 376.9,61.2 428.4,68.1 480.0,66.2 531.6,65.6 583.1,67.5 634.7,68.1 686.2,67.5 737.8,61.9 789.3,64.4 840.9,51.9 892.4,47.5 944.0,48.1" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="16.0" cy="70.0" r="3.5" fill="var(--accent)" /><circle cx="67.6" cy="10.0" r="3.5" fill="var(--accent)" /><circle cx="119.1" cy="70.0" r="3.5" fill="var(--accent)" /><circle cx="170.7" cy="42.5" r="3.5" fill="var(--accent)" /><circle cx="222.2" cy="48.8" r="3.5" fill="var(--accent)" /><circle cx="273.8" cy="39.4" r="3.5" fill="var(--accent)" /><circle cx="325.3" cy="32.5" r="3.5" fill="var(--accent)" /><circle cx="376.9" cy="61.2" r="3.5" fill="var(--accent)" /><circle cx="428.4" cy="68.1" r="3.5" fill="var(--accent)" /><circle cx="480.0" cy="66.2" r="3.5" fill="var(--accent)" /><circle cx="531.6" cy="65.6" r="3.5" fill="var(--accent)" /><circle cx="583.1" cy="67.5" r="3.5" fill="var(--accent)" /><circle cx="634.7" cy="68.1" r="3.5" fill="var(--accent)" /><circle cx="686.2" cy="67.5" r="3.5" fill="var(--accent)" /><circle cx="737.8" cy="61.9" r="3.5" fill="var(--accent)" /><circle cx="789.3" cy="64.4" r="3.5" fill="var(--accent)" /><circle cx="840.9" cy="51.9" r="3.5" fill="var(--accent)" /><circle cx="892.4" cy="47.5" r="3.5" fill="var(--accent)" /><circle cx="944.0" cy="48.1" r="3.5" fill="var(--accent)" /></svg><div class="trend-axis-labels"><span class="trend-axis-label">p17</span><span class="trend-axis-label">p18</span><span class="trend-axis-label">p19</span><span class="trend-axis-label">p20</span><span class="trend-axis-label">p21</span><span class="trend-axis-label">p22</span><span class="trend-axis-label">p23</span><span class="trend-axis-label">p24</span><span class="trend-axis-label">p25</span><span class="trend-axis-label">p26</span><span class="trend-axis-label">p27</span><span class="trend-axis-label">p28</span><span class="trend-axis-label">p29</span><span class="trend-axis-label">p30</span><span class="trend-axis-label">p31</span><span class="trend-axis-label">p32</span><span class="trend-axis-label">p33</span><span class="trend-axis-label">p34</span><span class="trend-axis-label">p35</span></div><p class="trend-closed">The 16-cycle rate that preceded this axis was RETRACTED — it counted hook fires, not turns, and no turn denominator is derivable from the record. Its points are retired from this page rather than redrawn beside a different unit; the values remain in the sidecars.</p><p class="trend-note">A count of turns that shipped without the response marker — what was actually measurable, in place of a ratio that was not. One observation is a value, not a trend.</p></div><div class="trend-card"><h3>Proposal authoring <span class="trend-card-suffix">proposals authored / cycle</span></h3><div class="trend-values"><span class="trend-value">0</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">5</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">7</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">—</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">6</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span></div><svg viewBox="0 0 960 80" class="trend-svg" aria-hidden="true"><polyline points="16.0,70.0 45.0,52.9 74.0,27.1 103.0,44.3 132.0,35.7 161.0,61.4 190.0,35.7 219.0,52.9 248.0,44.3 277.0,52.9 306.0,10.0 335.0,44.3 364.0,44.3 393.0,44.3 422.0,44.3 451.0,44.3 480.0,44.3" fill="none" stroke="var(--accent)" stroke-width="2"/><polyline points="538.0,44.3 567.0,44.3 596.0,44.3 625.0,35.7 654.0,18.6 683.0,44.3 712.0,44.3 741.0,52.9 770.0,35.7 799.0,44.3 828.0,52.9 857.0,44.3 886.0,44.3 915.0,44.3 944.0,44.3" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="16.0" cy="70.0" r="3.5" fill="var(--accent)" /><circle cx="45.0" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="74.0" cy="27.1" r="3.5" fill="var(--accent)" /><circle cx="103.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="132.0" cy="35.7" r="3.5" fill="var(--accent)" /><circle cx="161.0" cy="61.4" r="3.5" fill="var(--accent)" /><circle cx="190.0" cy="35.7" r="3.5" fill="var(--accent)" /><circle cx="219.0" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="248.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="277.0" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="306.0" cy="10.0" r="3.5" fill="var(--accent)" /><circle cx="335.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="364.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="393.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="422.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="451.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="480.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="538.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="567.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="596.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="625.0" cy="35.7" r="3.5" fill="var(--accent)" /><circle cx="654.0" cy="18.6" r="3.5" fill="var(--accent)" /><circle cx="683.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="712.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="741.0" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="770.0" cy="35.7" r="3.5" fill="var(--accent)" /><circle cx="799.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="828.0" cy="52.9" r="3.5" fill="var(--accent)" /><circle cx="857.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="886.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="915.0" cy="44.3" r="3.5" fill="var(--accent)" /><circle cx="944.0" cy="44.3" r="3.5" fill="var(--accent)" /></svg><div class="trend-axis-labels"><span class="trend-axis-label">p3</span><span class="trend-axis-label">p4</span><span class="trend-axis-label">p5</span><span class="trend-axis-label">p6</span><span class="trend-axis-label">p7</span><span class="trend-axis-label">p8</span><span class="trend-axis-label">p9</span><span class="trend-axis-label">p10</span><span class="trend-axis-label">p11</span><span class="trend-axis-label">p12</span><span class="trend-axis-label">p13</span><span class="trend-axis-label">p14</span><span class="trend-axis-label">p15</span><span class="trend-axis-label">p16</span><span class="trend-axis-label">p17</span><span class="trend-axis-label">p18</span><span class="trend-axis-label">p19</span><span class="trend-axis-label">p20</span><span class="trend-axis-label">p21</span><span class="trend-axis-label">p22</span><span class="trend-axis-label">p23</span><span class="trend-axis-label">p24</span><span class="trend-axis-label">p25</span><span class="trend-axis-label">p26</span><span class="trend-axis-label">p27</span><span class="trend-axis-label">p28</span><span class="trend-axis-label">p29</span><span class="trend-axis-label">p30</span><span class="trend-axis-label">p31</span><span class="trend-axis-label">p32</span><span class="trend-axis-label">p33</span><span class="trend-axis-label">p34</span><span class="trend-axis-label">p35</span></div><div class="trend-annotation"><span class="trend-flat">→ flat</span></div></div><div class="trend-card"><h3>Learning-layer invocations <span class="trend-card-suffix">learning-layer adoption</span></h3><div class="trend-values"><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">4</span><span class="trend-arrow">→</span><span class="trend-value">5</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">3</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">0</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">2</span><span class="trend-arrow">→</span><span class="trend-value">1</span><span class="trend-arrow">→</span><span class="trend-value">0</span><span class="trend-arrow">→</span><span class="trend-value">2</span></div><svg viewBox="0 0 960 80" class="trend-svg" aria-hidden="true"><polyline points="16.0,58.0 45.0,46.0 74.0,22.0 103.0,10.0 132.0,46.0 161.0,34.0 190.0,34.0 219.0,58.0 248.0,46.0 277.0,34.0 306.0,46.0 335.0,46.0 364.0,46.0 393.0,46.0 422.0,46.0 451.0,46.0 480.0,58.0 509.0,46.0 538.0,46.0 567.0,46.0 596.0,46.0 625.0,58.0 654.0,70.0 683.0,58.0 712.0,46.0 741.0,46.0 770.0,58.0 799.0,46.0 828.0,58.0 857.0,46.0 886.0,58.0 915.0,70.0 944.0,46.0" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="16.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="45.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="74.0" cy="22.0" r="3.5" fill="var(--accent)" /><circle cx="103.0" cy="10.0" r="3.5" fill="var(--accent)" /><circle cx="132.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="161.0" cy="34.0" r="3.5" fill="var(--accent)" /><circle cx="190.0" cy="34.0" r="3.5" fill="var(--accent)" /><circle cx="219.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="248.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="277.0" cy="34.0" r="3.5" fill="var(--accent)" /><circle cx="306.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="335.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="364.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="393.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="422.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="451.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="480.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="509.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="538.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="567.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="596.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="625.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="654.0" cy="70.0" r="3.5" fill="var(--accent)" /><circle cx="683.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="712.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="741.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="770.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="799.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="828.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="857.0" cy="46.0" r="3.5" fill="var(--accent)" /><circle cx="886.0" cy="58.0" r="3.5" fill="var(--accent)" /><circle cx="915.0" cy="70.0" r="3.5" fill="var(--accent)" /><circle cx="944.0" cy="46.0" r="3.5" fill="var(--accent)" /></svg><div class="trend-axis-labels"><span class="trend-axis-label">p3</span><span class="trend-axis-label">p4</span><span class="trend-axis-label">p5</span><span class="trend-axis-label">p6</span><span class="trend-axis-label">p7</span><span class="trend-axis-label">p8</span><span class="trend-axis-label">p9</span><span class="trend-axis-label">p10</span><span class="trend-axis-label">p11</span><span class="trend-axis-label">p12</span><span class="trend-axis-label">p13</span><span class="trend-axis-label">p14</span><span class="trend-axis-label">p15</span><span class="trend-axis-label">p16</span><span class="trend-axis-label">p17</span><span class="trend-axis-label">p18</span><span class="trend-axis-label">p19</span><span class="trend-axis-label">p20</span><span class="trend-axis-label">p21</span><span class="trend-axis-label">p22</span><span class="trend-axis-label">p23</span><span class="trend-axis-label">p24</span><span class="trend-axis-label">p25</span><span class="trend-axis-label">p26</span><span class="trend-axis-label">p27</span><span class="trend-axis-label">p28</span><span class="trend-axis-label">p29</span><span class="trend-axis-label">p30</span><span class="trend-axis-label">p31</span><span class="trend-axis-label">p32</span><span class="trend-axis-label">p33</span><span class="trend-axis-label">p34</span><span class="trend-axis-label">p35</span></div><div class="trend-annotation"><span class="trend-up">↑ accelerating</span></div></div>
       </div>
     </section>
     
@@ -173,13 +173,13 @@
     <section>
       <h2 class="section-title">Specialist agent dispatches <span class="section-title-suffix">across specialist agents, this cycle</span></h2>
       <div class="fam-widget">
-        <div class="fam-sub-band"><h4 class="fam-sub-band-label">Dispatch axis</h4><div class="kv-row fam-row"><span class="kv-key">external validator</span><span class="kv-val">24</span></div><div class="kv-row fam-row"><span class="kv-key">consultant</span><span class="kv-val">7</span></div><div class="kv-row fam-row kv-row-muted"><span class="kv-key">learning agent</span><span class="kv-val">0</span></div><div class="kv-row fam-row kv-row-muted"><span class="kv-key">adversarial reviewer</span><span class="kv-val">0</span></div><div class="kv-row fam-row-total"><span class="kv-key">total</span><span class="kv-val">31</span></div></div><p class="block-note">The learning agent shows 0 in this window. It ran for this retrospective on November 30, after the window ended, and made three proposals. These figures count agent calls and validator launches found in the main workspace&#x27;s own session records. They do not include sessions recorded elsewhere or work sent to a separate session, so they do not show all delegated work. The external-validator figure is back after at least three cycles of null, because the counter now looks for known launch routes. It counts launch attempts, which can include retries and refused runs. Four were agent calls and twenty were direct launches. Do not compare it with the earlier raw counts. External-validator figures from before cycle seventeen came from an older counter and are probably too high. They have not been changed, so the series is not uniform across that cycle.</p>
+        <div class="fam-sub-band"><h4 class="fam-sub-band-label">Dispatch axis</h4><div class="kv-row fam-row"><span class="kv-key">external validator</span><span class="kv-val">21</span></div><div class="kv-row fam-row"><span class="kv-key">adversarial reviewer</span><span class="kv-val">10</span></div><div class="kv-row fam-row"><span class="kv-key">consultant</span><span class="kv-val">3</span></div><div class="kv-row fam-row"><span class="kv-key">learning agent</span><span class="kv-val">2</span></div><div class="kv-row fam-row-total"><span class="kv-key">total</span><span class="kv-val">36</span></div></div><p class="block-note">These figures count agent calls and validator launches found in the main workspace&#x27;s own session records. They do not include sessions recorded elsewhere or work sent to a separate session, so they do not show all delegated work. The external-validator figure counts launch attempts, which can include retries and refused runs, and all twenty-one went to the default validator; the second-ranked one was launched zero times, which is the standing ruling working as intended rather than an absence. Validator figures from before cycle seventeen came from an older counter and are probably too high; they have not been changed, so the series is not uniform across that cycle. The consultant figure is three calls, all of them inside this retrospective&#x27;s own measurement, and the consulting rail itself has not been invoked for ten weeks.</p>
       </div>
     </section>
 
 
     <section>
-      <h2 class="section-title">Findings detail <span class="section-title-suffix">15 items, every one statused</span></h2>
+      <h2 class="section-title">Findings detail <span class="section-title-suffix">11 items, every one statused</span></h2>
       <div class="findings">
         <div class="findings-row header">
           <div>id</div>
@@ -189,108 +189,80 @@
         </div>
         
     <div class="findings-row">
-      <div class="finding-id">p34-1</div>
-      <div class="finding-title">A published correction to the check count was itself wrong, and the next cycle repeated it</div>
-      <div><span class="pill pill-executed">executed</span></div>
-      <div class="finding-cat">instrument-defect</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-2</div>
-      <div class="finding-title">The validator count was published as having a member list, but no list could be found</div>
-      <div><span class="pill pill-executed">executed</span></div>
-      <div class="finding-cat">irreproducible-figure</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-3</div>
-      <div class="finding-title">Most commit-time validators run only when certain files are in the commit</div>
+      <div class="finding-id">p35-1</div>
+      <div class="finding-title">A compression marker promises the full text is kept elsewhere, and that promise decays when the compressed row is annotated again</div>
       <div><span class="pill pill-executed">executed</span></div>
       <div class="finding-cat">enforcement-gap</div>
     </div>
     
     <div class="findings-row">
-      <div class="finding-id">p34-4</div>
-      <div class="finding-title">The first measurements ran past the end of the window</div>
+      <div class="finding-id">p35-2</div>
+      <div class="finding-title">A standing decision was about to be republished in tighter and more confident language than the record supports</div>
+      <div><span class="pill pill-executed">executed</span></div>
+      <div class="finding-cat">record-defect</div>
+    </div>
+    
+    <div class="findings-row">
+      <div class="finding-id">p35-3</div>
+      <div class="finding-title">A size gate&#x27;s warning licenses one remedy, and that remedy cannot reach the section the gate measures</div>
       <div><span class="pill pill-executed">executed</span></div>
       <div class="finding-cat">measurement-defect</div>
     </div>
     
     <div class="findings-row">
-      <div class="finding-id">p34-5</div>
-      <div class="finding-title">Whether destinations acted on the lessons sent to them was not judged</div>
-      <div><span class="pill pill-carried-open">carried-open</span></div>
-      <div class="finding-cat">measurement-gap</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-6</div>
-      <div class="finding-title">A search for missed promotions failed its control, so its results are leads only</div>
-      <div><span class="pill pill-deferred">deferred</span></div>
-      <div class="finding-cat">measurement-gap</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-7</div>
-      <div class="finding-title">Forty-one entries from the prior window&#x27;s last day arrived after that cycle had closed</div>
+      <div class="finding-id">p35-4</div>
+      <div class="finding-title">A budget check run in its incremental form passed over an empty input and graded nothing</div>
       <div><span class="pill pill-executed">executed</span></div>
+      <div class="finding-cat">instrument-defect</div>
+    </div>
+    
+    <div class="findings-row">
+      <div class="finding-id">p35-5</div>
+      <div class="finding-title">One measurement failed in opposite directions ninety seconds apart, and both wrong answers looked plausible</div>
+      <div><span class="pill pill-executed">executed</span></div>
+      <div class="finding-cat">instrument-defect</div>
+    </div>
+    
+    <div class="findings-row">
+      <div class="finding-id">p35-6</div>
+      <div class="finding-title">The prior cycle&#x27;s remedy said to match the whole label, decimals included, and it still missed a label ending in a letter</div>
+      <div><span class="pill pill-executed">executed</span></div>
+      <div class="finding-cat">instrument-defect</div>
+    </div>
+    
+    <div class="findings-row">
+      <div class="finding-id">p35-7</div>
+      <div class="finding-title">A grading rule the author invented failed thirty of thirty-two records identically, and the shape was the tell</div>
+      <div><span class="pill pill-executed">executed</span></div>
+      <div class="finding-cat">instrument-defect</div>
+    </div>
+    
+    <div class="findings-row">
+      <div class="finding-id">p35-8</div>
+      <div class="finding-title">A validator invoked by handing its path to an interpreter is invisible to a pattern that expects the script to be the command</div>
+      <div><span class="pill pill-executed">executed</span></div>
+      <div class="finding-cat">instrument-defect</div>
+    </div>
+    
+    <div class="findings-row">
+      <div class="finding-id">p35-9</div>
+      <div class="finding-title">A fifth consulting axis was named on two observations, both from ten weeks earlier</div>
+      <div><span class="pill pill-approved">approved</span></div>
+      <div class="finding-cat">process-change</div>
+    </div>
+    
+    <div class="findings-row">
+      <div class="finding-id">p35-10</div>
+      <div class="finding-title">The count of patterns the learning agent set aside was not recorded, so it cannot be published</div>
+      <div><span class="pill pill-carried-open">carried-open</span></div>
       <div class="finding-cat">measurement-gap</div>
     </div>
     
     <div class="findings-row">
-      <div class="finding-id">p34-8</div>
-      <div class="finding-title">Three sessions&#x27; missed-marker counts were too low because another miss came later</div>
-      <div><span class="pill pill-deferred">deferred</span></div>
-      <div class="finding-cat">measurement-gap</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-9</div>
-      <div class="finding-title">The value for defects that no check caught has now been used</div>
-      <div><span class="pill pill-carried-open">carried-open</span></div>
-      <div class="finding-cat">release-condition-met</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-10</div>
-      <div class="finding-title">The hook audit does not recognise either outcome that one working hook records</div>
-      <div><span class="pill pill-carried-open">carried-open</span></div>
-      <div class="finding-cat">instrument-blindness</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-11</div>
-      <div class="finding-title">Seven consultant runs left no receipts, so their quality measures have no data</div>
-      <div><span class="pill pill-carried-open">carried-open</span></div>
-      <div class="finding-cat">measurement-gap</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-12</div>
-      <div class="finding-title">Checking how an open item will display takes several separate steps</div>
-      <div><span class="pill pill-approved-queued">approved-queued</span></div>
-      <div class="finding-cat">class-recurrence</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-13</div>
-      <div class="finding-title">Unquoted wildcards in command options can stop a search before it runs</div>
-      <div><span class="pill pill-approved-queued">approved-queued</span></div>
-      <div class="finding-cat">class-recurrence</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-14</div>
-      <div class="finding-title">Lessons are sometimes recorded as new without checking for earlier ones</div>
-      <div><span class="pill pill-approved-queued">approved-queued</span></div>
-      <div class="finding-cat">class-recurrence</div>
-    </div>
-    
-    <div class="findings-row">
-      <div class="finding-id">p34-15</div>
-      <div class="finding-title">Ten recurrence labels were used at least three times, and spelling splits some of them</div>
-      <div><span class="pill pill-carried-open">carried-open</span></div>
-      <div class="finding-cat">schema-gap</div>
+      <div class="finding-id">p35-11</div>
+      <div class="finding-title">Two consecutive cycles re-derived the same audit defect as a new finding, and neither found the open row that had already named both of its symptoms by name</div>
+      <div><span class="pill pill-executed">executed</span></div>
+      <div class="finding-cat">process-change</div>
     </div>
     
       </div>
@@ -300,7 +272,7 @@
         <div class="callout-icon" aria-hidden="true">◆</div>
         <div class="callout-body">
           <div class="callout-eyebrow">Meta-finding</div>
-          <div class="callout-text">THREE PUBLISHED ENFORCEMENT COUNTS DID NOT SURVIVE BEING RECOUNTED, AND NO CHECK WAS REMOVED. An earlier cycle corrected eighteen stop-gate checks down to seventeen. There were eighteen, and the next cycle repeated seventeen. The count of commit-time validators was said to come with its member list, but this cycle found no such list, and the count comes out one lower. The number that run on every commit is much lower than published, because most run only when certain files are in the commit. All three figures are corrected here as changes of method. The retrospective ran one day after its window closed, so the ledger, backlog and enforcement figures come from the last commit inside the window, and ledger ages are counted to its last day.</div>
+          <div class="callout-text">SEVEN MEASUREMENTS FAILED THIS CYCLE AND FOUR OF THEM WERE IN INSTRUMENTS WRITTEN MINUTES EARLIER BY THE AUTHOR READING THEM. None returned an error. Each returned a plausible number: a count one lower than the truth, a pass over an empty input, a thirty-of-thirty-two failure rate from a rule nobody had written down, a zero from a pattern that could not see how the thing it looked for is actually called. The common fix was never a better pattern. It was to take one fact known about the object WITHOUT the instrument and look for the contradiction: eighteen headers against seventeen labels, thirty identical failures in a corpus that cannot plausibly be thirty-for-thirty wrong, a record that must exist because another cycle recorded it. Five of the seven were caught that way, and the prior cycle&#x27;s published remedy for one of them was followed exactly and still missed, because it named the surface form it had seen.</div>
         </div>
       </div>
       
@@ -308,7 +280,7 @@
 
     <footer class="scope-honest">
       <p>
-        Dashboard v3.23
+        Dashboard v3.24
         <span class="sep">·</span> Schema v1.1
         <span class="sep">·</span> <a href="https://arxiv.org/abs/2411.13768">EDD 2024</a>
         <span class="sep">·</span> <a href="https://github.com/Rozzzsie/Rozzzsie/tree/main/dashboard">Source</a>
