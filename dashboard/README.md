@@ -14,6 +14,14 @@ Industry harness dashboards (LangSmith, Langfuse, DashChat) surface telemetry �
 
 ## Release notes
 
+### v3.25 — 2026-12-13 (a dial that read its own denominator and sent the ritual back to work)
+
+- **Renders `retros/2026-12-13-p36.yaml` by default.** Ten findings, each with a status. The only code changes are the version and the default sidecar path.
+- **The window is 2026-12-07 to 2026-12-13.** The prior cycle closed on 2026-12-06, so the boundary is clean with no gap and no double count.
+- **The ritual dial reads 17 of 17, and it is the first time it has. Read the next two sentences before reading that as discipline.** Four of the seventeen steps — the trace sample audit, the checkpoint-bar compliance audit, the enforce-flip review walk and the consultant-health audit — **had not run when the retrospective reached its publication step.** They were caught at the point where this dial is computed, because computing it requires enumerating the steps, and the enumeration is what exposed the four. They were then run, and the dial is honest about what ran. **But a 17 reached by auditing yourself at the last step is not the same artifact as a 17 reached in order**, and the three cycles before this one published 16 with propagation as their standing deduction.
+- **What the four recovered steps found is more useful than the dial.** The enforce-flip review had nothing left to walk: both of its dated bindings were discharged months ago, while the document describing them still reads as though one calibration decision is open — so a reader following the step goes looking for evidence for a decision already made. The consultant-health audit could not compute any of its six metrics, because all six are receipt-bound and the window contains five recorded consultations and zero receipts; the consultations demonstrably happened, which makes that a record-keeping signal and not a usage one.
+- **The trace audit passed three of three, and its two failures were in the auditing instrument rather than in the traces.** A verdict matcher derived from one trace's notation returned zero against another trace that notates verdicts differently, and a bracket-containing search pattern was read as a character class and matched prose instead of records. Both returned plausible numbers. Both were caught only because another known fact contradicted them.
+
 ### v3.24 — 2026-12-06 (a count that one unfixed cause had been manufacturing)
 
 - **Renders `retros/2026-12-06-p35.yaml` by default.** It has eleven findings, each with a status. The only code changes are the version and the default sidecar path.

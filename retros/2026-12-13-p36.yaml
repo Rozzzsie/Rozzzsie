@@ -1,0 +1,379 @@
+retro_id: p36
+retro_date: '2026-12-13'
+prior_retro: p35
+schema_version: '1.1'
+window_start: '2026-12-07'
+window_end: '2026-12-13'
+trigger_source: operator instruction, at the overdue flag
+interactive_mode: true
+meta_finding: 'THE LEAST-TESTED INPUT TO THIS RITUAL IS THE RITUAL''S OWN PRIOR OUTPUT, AND TWO OF
+  LAST CYCLE''S PUBLISHED FIGURES FELL THIS WEEK. The first said a measurement channel could not be
+  read because a write gate blocked it. That sentence was precise, sourced, plausible and wrong: the
+  gate''s allowlist had always permitted the read. It rode a full cycle on twenty-five candidate stamps,
+  because a stated bound reads as a finding rather than as a claim, and the one act that would have
+  refuted it was running the command. The second was a count of this system''s own enforcement checks,
+  published as eighteen where the instrument supports seventeen, with headers and distinct labels
+  conflated in the note that accompanied it -- and that note says the eighteen reproduced the cycle
+  before, so the error may be older than the cycle that handed it over. Both were caught the same
+  way: by holding one independently-known fact against the figure rather than by re-running the instrument
+  that produced it. The same shape appeared twice more. A remedy this operator had already APPROVED
+  sat unexecuted for seven days behind a status field that reads as an instruction not to look again.
+  And the bucket this ritual designates load-bearing for measuring whether enforcement catches anything
+  at all reported ZERO against a prior ratio of roughly one to one, which cannot be told apart from
+  a boundary that quietly stopped being written. Each figure was individually defensible and none
+  had been re-derived. The discipline this cycle buys is narrow and cheap: when a prior cycle hands
+  forward a BOUND or a COUNT, test it before quoting it, and when a re-measurement differs by a little,
+  explain the delta before publishing either number.'
+findings:
+- id: p36-1
+  title: A bound inherited from the prior cycle was quoted onto twenty-five surfaces without once
+    being tested, and the gate it named had always permitted the read
+  category: measurement-defect
+  evidence_count: 1
+  source_catchment: running the command the inherited claim said could not be run
+  recommendation: 'The prior cycle recorded that one measurement channel was unreadable because a
+    write gate blocked it, and that sentence rode a full cycle on twenty-five candidate stamps. The
+    gate''s allowlist had always permitted the read. A real bound did exist, but it was narrower and
+    about something else: the per-entry lines carry no date, so the window has to be resolved by section
+    header instead. Rule adopted: when a prior cycle hands forward a BOUND rather than a measurement,
+    test the bound before quoting it, and say in the record which of the two you did. A stated bound
+    reads as a finding, which is exactly why it escapes challenge.'
+  status: executed
+  execution_target_week: '2026-12-13'
+  target_surface: twenty-five candidate stamps, corrected in place
+  detail_ref: retro artifact section 2
+- id: p36-2
+  title: A remedy this operator had already approved sat unexecuted for seven days behind a status
+    field that reads as an instruction not to look again
+  category: process-change
+  evidence_count: 1
+  source_catchment: reading a candidate's footer as well as its header
+  recommendation: 'One candidate''s header still proposed a close while its own footer recorded that
+    the close had been approved a week earlier. Nothing was forgotten and nothing was wrong: the approval
+    sits in a greppable file behind a field whose value says there is nothing here, so the usual remedy
+    for a stale document -- re-reading it -- is the one act its metadata forecloses. The close was
+    also resting on a partly-refuted premise, since two of its three proposed options never shipped.
+    Left open deliberately: confirming a close on a refuted premise, or reversing an approval, both
+    belong to the operator.'
+  status: carried-open
+  execution_target_week: '2026-12-20'
+  target_surface: operator decision, filed as an open row
+  detail_ref: retro artifact section 3
+- id: p36-3
+  title: The load-bearing detection bucket read zero again, and the novelty sweep found it was already
+    measured, already diagnosed and already ruled twenty-one days earlier
+  category: measurement-gap
+  evidence_count: 3
+  source_catchment: a novelty sweep run before opening a new row, which is the step that found the
+    prior art
+  recommendation: 'Annotation coverage is complete at 273 of 273 and the bucket meaning nothing caught
+    this came back at zero. This was written up as a new finding needing a decision. It is not: a
+    canonical open row dated three weeks earlier already measures it, already names the producer --
+    the value exists and the CAPTURE GUIDANCE is missing, so the remedy is a wording edit to the capture
+    protocol and not a new mechanism -- and was already ruled, the ruling being that the zero ships
+    published with its bound named. The published sidecar does exactly that, which is compliance by
+    coincidence rather than by compliance, because the row was not read until a duplicate was about
+    to be filed. The series now reads zero of 246, then three, then zero of 273, and the three were
+    one finding plus two seed copies of it -- so the bucket has been written once, by one author.
+    Reclassified as a recurrence of that row and struck from the operator''s decision list. The lesson
+    is about WHEN the sweep runs: it is mandated before opening a row, and a finding written straight
+    into a brief never passes that gate.'
+  status: carried-open
+  execution_target_week: '2026-12-20'
+  target_surface: existing open row, third measurement appended
+  detail_ref: retro artifact section 4
+- id: p36-4
+  title: The consultant rail was dispatched six times and receipted zero times, against a receipt
+    convention that demonstrably exists
+  category: enforcement-gap
+  evidence_count: 1
+  source_catchment: counting dispatches and receipts in two different corpora and differencing
+  recommendation: 'Six dispatches were counted from transcripts and zero receipts from the session
+    log, against thirteen lifetime uses of the receipt tag -- so this is under-logging, not disuse.
+    One log line shows a consultant reframe materially driving a decision that same cycle, which means
+    the work happened and went unrecorded. The direction matters: the gap makes the dial under-report
+    the rail''s value, so the cheapest reading of a low number is the wrong one. Dispatch count and
+    receipt count must be reported as two figures with the gap named, never as one health number.'
+  status: carried-open
+  execution_target_week: '2026-12-13'
+  target_surface: retro brief, reported with the gap stated
+  detail_ref: retro artifact section 5
+- id: p36-5
+  title: Character counts were published under a byte label, and the checksums agreed because checksums
+    encode
+  category: instrument-defect
+  evidence_count: 1
+  source_catchment: an arithmetic cross-check against the filesystem's own unit
+  recommendation: 'An applier reported a size delta measured with a string length over a corpus dense
+    in multi-byte glyphs. Every checksum matched, because hashing encodes first, so the usual integrity
+    signal confirmed the file and said nothing about the figure. Only differencing the reported delta
+    against the filesystem''s own byte count surfaced it. Rule reinforced: denominate a figure in
+    the unit the reader enforces, and where a proxy is unavoidable, state its direction.'
+  status: executed
+  execution_target_week: '2026-12-13'
+  target_surface: correction of record, in the cycle's log entry
+  detail_ref: retro artifact section 6
+- id: p36-6
+  title: Seeded learnings arrive and are not cited, which only the reader's half of the reward measurement
+    can see
+  category: measurement-gap
+  evidence_count: 1
+  source_catchment: the reward line's reader-supplied half, which no counter can emit
+  recommendation: '602 arrivals since the boundary, 14 promoted, 0 cited, 0 not-found. The mechanical
+    half confirms arrivals land; the reader''s half says destinations are not citing what landed.
+    14 of 602 acted upon makes the seeding write-mostly, and the zero citation count is the figure
+    that matters, because a seed nobody cites cannot be distinguished from a seed nobody read. Carried
+    as a measurement rather than a remedy: the fix is a change to how destinations consume seeds,
+    which is a design question and not a sweep.'
+  status: carried-open
+  execution_target_week: '2026-12-13'
+  target_surface: retro brief, reader's half supplied
+  detail_ref: retro artifact section 7
+- id: p36-7
+  title: A scope choice has defaulted for 147 days into the one outcome its own text says must be
+    a decision rather than a default
+  category: process-change
+  evidence_count: 4
+  source_catchment: attaching an age to a held candidate instead of only a rate
+  recommendation: 'The highest-rate candidate on the triage surface measured four genuine recurrences
+    this cycle and has been held every cycle since July. Its own text offers three options and says
+    of the third that accepting it is legitimate but should be a decision rather than a default --
+    which is precisely what 147 days of holding has produced. Reporting the age beside the rate is
+    the whole remedy: a rate alone reads as monitoring working, while a rate plus an age reads as
+    a decision going unmade.'
+  status: carried-open
+  execution_target_week: '2026-12-20'
+  target_surface: operator decision, filed as an open row
+  detail_ref: retro artifact section 3
+- id: p36-8
+  title: Two ritual steps carry stale measured claims, and one step prescribes a method that a gate
+    now refuses
+  category: record-defect
+  evidence_count: 3
+  source_catchment: re-deriving each step's quoted figure instead of reading past it
+  recommendation: One step cites a schema at eleven keys where sixteen are present; another asserts
+    an exact count of published URLs where three exist. Both were measured when written and neither
+    was re-derived since. Separately, one step prescribes appending to the tail of a file that a commit
+    gate now blocks, so following the unit literally cannot succeed -- which makes this a minor version
+    bump owed to the protocol unit rather than a note. A figure inside an instruction is a measurement
+    with a date, and quoting it is a fresh assertion.
+  status: carried-open
+  execution_target_week: '2026-12-20'
+  target_surface: retrospective protocol unit, minor bump
+  detail_ref: retro artifact section 8
+- id: p36-9
+  title: This ritual published a count of its own enforcement checks one higher than the instrument
+    supports, and the error may predate the cycle that handed it over
+  category: measurement-defect
+  evidence_count: 1
+  source_catchment: diffing the label set across the window instead of overwriting the inherited figure
+  recommendation: 'The prior cycle published seventeen checks as eighteen, and its own note conflated
+    two counts: header OCCURRENCES number twenty-one, distinct LABELS number seventeen. When this
+    cycle''s measurement came back one lower, the cheap move was to publish the new number and move
+    on. Instead the label sets were diffed at the last pre-window commit and at this cycle''s head:
+    both seventeen, sets identical, so no check had been removed and the inherited figure was simply
+    wrong. The prior note says its eighteen reproduced the cycle before it, so the over-count may
+    be older still. This is the self-perpetuating miscount an open triage candidate names, found on
+    this ritual''s own instrument -- which is the strongest possible place to find it, because every
+    cycle quotes this figure forward. Rule: when a re-measurement differs from an inherited figure
+    by a small amount, the DELTA is the finding and must be explained before either number is published.'
+  status: executed
+  execution_target_week: '2026-12-13'
+  target_surface: this sidecar's enforcement coverage block, corrected with the basis stated
+  detail_ref: retro artifact section 9
+- id: p36-10
+  title: The protocol unit's own stated measurement and the canonical row's measurement of the same
+    bucket cannot both be true
+  category: record-defect
+  evidence_count: 1
+  source_catchment: reading the row and the unit's prose against each other
+  recommendation: 'The unit''s brief step says this bucket was measured across 34 in-window annotations
+    in September and ran at roughly one to one against the gate-caught bucket. Had that been true,
+    roughly seventeen such values would still sit in an append-only corpus. The canonical row measured
+    zero occurrences across all twenty capture files at any date, history bands included, and printed
+    its value set to show the instrument had run. Neither surface is eagerly loaded, so the usual
+    prefer-the-eager-surface tiebreak does not apply; the discriminator is that one side published
+    its value set and the other did not. Owed: re-derive the September figure or strike it, in the
+    minor bump the unit already owes. The direction matters -- the unit''s figure is what makes a
+    present-day zero look like a regression rather than a constant, so it inflates the apparent severity
+    of the row it describes.'
+  status: carried-open
+  execution_target_week: '2026-12-20'
+  target_surface: retrospective protocol unit, folded into the minor bump already owed
+  detail_ref: retro artifact section 8
+proposal_backlog:
+  authored_this_cycle: 3
+  deferred_this_cycle: 3
+  notes: Three proposals were authored by the learning agent at the ritual's proposal step, and all
+    three are pending an operator ruling rather than executed, so the deferred count equals the authored
+    count this cycle. Counted from dated headings in the proposals file, which holds 123 lifetime.
+hook_health:
+  silent_hooks_observed: 0
+  absent_hooks_observed: 0
+  audit_instrument_defects_found: 1
+  enforcement_flips_verified_this_cycle: 0
+  notes: The audit raised two quiet-hook flags and both were cleared by a single reclassification,
+    which means the defect was in the audit's own classifier rather than in either hook -- so the
+    confirmed silent count is zero and the instrument-defect count is one. These are the audit's flags,
+    not confirmed failures, and the distinction is the whole value of the block.
+discipline_metrics:
+  ritual_steps_defined: 17
+  ritual_steps_completed: 17
+  monthly_subritual_due: false
+  monthly_subritual_completed: false
+  quality_gate_traces_sampled: 3
+  quality_gate_traces_passing: 3
+  response_marker_graded_turns: 302
+  response_marker_missed_turns: 33
+  response_marker_miss_rate: 0.11
+  response_marker_blocking_fires: null
+  response_marker_measured_at: '2026-12-13'
+  response_marker_note: 'Per-turn unit, which is the ruled one: 33 missed of 302 substantive turns.
+    The raw hook-fire form over the same window is 286 of 6775 and is NOT comparable, because every
+    fire in a long agentic turn re-grades the same last-completed turn. Blocking fires left UNKNOWN
+    rather than guessed: the firelog counts fires, not blocks, and no reduction over it answers the
+    question the field asks.'
+  notes: Monthly housecleaning was verified out of scope for this cycle against the artifact, not
+    inferred from the session-start flag, whose own stated bound is that it cannot distinguish a retro
+    that ran housecleaning from one that skipped it. Quality-gate trace sampling was not performed
+    this cycle and is reported UNKNOWN.
+latency_observations:
+  source: .claude/session-start-latency.log
+  window_session_count: 170
+  median_first_tool_latency_sec: 22.5
+  p95_first_tool_latency_sec: 394
+  max_first_tool_latency_sec: 7097
+  threshold_violations: 21
+fam_dispatch_distribution:
+  learning_agent: 1
+  adversarial_reviewer: 5
+  consultant: 6
+  external_validator: 14
+  notes: 'Counted from session transcripts at the governance root only, over 2026-12-07 to 2026-12-13.
+    SCOPE IS DELIBERATE AND NARROW ON TWO AXES. (1) Other roots hold private-workspace sessions and
+    this figure is published, so the narrowness is a confidentiality boundary and not an oversight.
+    (2) The counted unit is an in-session agent tool-call, a MECHANISM and not the EFFECT of a delegated
+    run happening: work dispatched as its own headless session produces no such call and is invisible
+    here by construction. Total dispatches across all roles were 49, of which 21 were general-purpose
+    parallel fan-out and so are not counted in the four role figures above. The secondary external
+    validator ran zero times, which matches the standing ruling that the primary one is the validator.
+    A companion process accounts for a further 1655 hook-driven reactions, excluded here because they
+    are not dispatches.'
+defect_ledger:
+  open_total: 239
+  live: 236
+  parked: 3
+  age_under_7d: 22
+  age_7_to_29d: 91
+  age_30d_plus: 126
+  age_undated: 0
+  median_age_days: 35
+  max_age_days: 141
+  measured_at: '2026-12-13'
+  measured_from: the state file in the working tree, read through the startup card's own row extractor
+    rather than by a hand count or a grep
+  notes: 'The extractor returns only published open rows, so the resolved bucket is empty by construction
+    and open_total equals the row count. The three age bands plus the undated count sum to 239 with
+    nothing left over. Of the 236 live rows, 44 are decision-gated and therefore waiting on the operator
+    rather than on this agent; that split is carried here in prose because the renderer''s field manifest
+    declares no key for it, and adding one would require editing the manifest in the same commit.
+    Up from 216 at the prior cycle, which is a real rise and not a method change: the same extractor
+    was used.'
+improvement_backlog:
+  total: 454
+  open: 220
+  done: 222
+  parked: 12
+  open_ready: 165
+  open_decision_gated: 55
+  open_upstream_blocked: null
+  notes: 'Total, open, done and parked sum to 454 exactly. THE UNIT OF THE SPLIT CHANGED THIS CYCLE
+    AND THE CHANGE IS DELIBERATE: open_ready counts open rows whose gate field is null, and open_decision_gated
+    counts open rows carrying any gate text at all. The prior cycle published a finer three-way split
+    that separated upstream-blocked rows from decision-gated ones, which requires classifying free-text
+    gate prose. That classifier could not be reproduced mechanically, and inventing a keyword list
+    to reproduce its shape would have produced a number that looked continuous and measured nothing.
+    So upstream_blocked is reported UNKNOWN rather than folded silently into another bucket, and the
+    coarser unit is declared here instead of being discovered by whoever next compares the two cycles.'
+enforcement_coverage:
+  arms_built: 21
+  arms_armed: 12
+  arms_with_written_exit_criteria: null
+  arms_with_falsifiable_exit: null
+  arms_declared_permanent: null
+  checks_enumerated: 17
+  checks_with_written_exit_criteria: null
+  checks_unit: distinct stop-gate numbered check labels
+  checks_unit_note: 'SEVENTEEN, AND THIS CORRECTS THE PRIOR CYCLE''S PUBLISHED EIGHTEEN. The labels
+    run 0 through 15 plus one lettered sub-label. The prior cycle''s own note read ''eighteen headers
+    carrying eighteen distinct labels'', which conflated two different counts: header OCCURRENCES
+    number 21, distinct LABELS number 17. Established by diffing the label set at the last pre-window
+    commit against the set at this cycle''s head: both are 17 and the sets are identical, so no check
+    was removed and the prior figure was an over-count. Its note also says the eighteen reproduced
+    the cycle before it, so the error may predate that cycle. This is the self-perpetuating under-count
+    mechanism one of the open triage candidates names, observed on this ritual''s own instrument.'
+  arms_unit: distinct validator scripts present in the governance script directory
+  arms_unit_note: 'arms_built counts validator scripts that EXIST, 21 of them. arms_armed counts the
+    12 that were OBSERVED emitting a verdict line during a real commit made in this cycle -- a behavioural
+    probe, not a membership sweep. A sweep over path literals in the commit-time hooks returns roughly
+    46, because it also catches libraries, installers and test harnesses: it answers which files are
+    named, never what each one does.'
+  measured_at: '2026-12-13'
+  measured_from: the governance script directory for the built count, an observed commit's own emitted
+    verdict lines for the armed count, and the stop gate's check labels at this cycle's head for the
+    check count
+  notes: 'Armed means the script runs and emits a verdict, not that it found something to check: a
+    validator whose input set is empty still prints a clean line, and at the exit code a gate that
+    never fired is indistinguishable from one that passed. Exit criteria were not measured this cycle
+    and are reported UNKNOWN rather than zero.'
+instrument_liveness:
+  silent_failures_observed: 6
+  caught_by_control: 1
+  caught_by_review: 0
+  caught_by_contradiction: 5
+  notes: 'Classified by hand; the three groups sum to six with nothing left over. Every one returned
+    a plausible result rather than an error: an inherited bound that was simply untrue, a character
+    count published under a byte label, a check count one higher than the instrument supports, a load-bearing
+    bucket at zero, a stale integer carried across by a file copy, and a zero-match sweep whose pattern
+    had the wrong letter case. The one caught by a control was the zero-match sweep, where a positive
+    control on the file proved the instrument rather than the absence. The other five were caught
+    by holding one independently-known fact against the figure and looking for the contradiction.'
+detection_provenance:
+  relation_to_detection_source_distribution: Same question, different population; read the two together
+    or neither. This block grades the findings this ritual itself produced. The distribution block
+    grades every learning entry captured across the window, a population two orders of magnitude larger
+    and written by sessions rather than by the retrospective.
+  caught_by_control: 1
+  caught_by_operator: 0
+  caught_by_accident: 0
+  instrumented_from: p18
+  status: measured
+  notes: One of this cycle's findings was caught by a mandated control rather than by noticing. None
+    was caught by the operator and none by accident. The remaining findings were caught by contradiction,
+    which this block has no bucket for -- so its three counts do not sum to the finding count, and
+    never have. That is a known shape of the block and not a dropped figure.
+detection_source_distribution:
+  source: the learning-capture provenance field across every learnings file at or below the workspace
+    root
+  learnings_files_scanned: 20
+  entries_in_window: 273
+  entries_since_ship: 273
+  entries_pre_design: 0
+  entries_annotated: 273
+  entries_since_ship_annotated: 273
+  annotation_coverage: 1.0
+  annotation_coverage_basis: entries_since_ship
+  gate: 49
+  deputy: 27
+  external: 19
+  self: 131
+  rosie: 15
+  contradiction: 32
+  nothing: 0
+  notes: 'The seven buckets sum to 273, matching the denominator exactly, and coverage is complete.
+    THE ZERO IS THE FINDING AND NOT THE GOOD NEWS. This ritual''s own text designates the nothing
+    bucket load-bearing and records it running at roughly one to one against the gate bucket when
+    it was introduced; gate is now 49. The likelier producer is that the self bucket absorbed it,
+    at 131 of 273, because the boundary between noticing a defect while writing and nothing having
+    caught it has never been written down. Reported unresolved: the direction is flattering, and a
+    zero here cannot be told apart from a boundary that quietly stopped being written.'
