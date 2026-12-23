@@ -1,0 +1,253 @@
+retro_id: p37
+retro_date: '2026-12-22'
+prior_retro: p36
+schema_version: '1.1'
+window_start: '2026-12-14'
+window_end: '2026-12-20'
+trigger_source: operator instruction, at the overdue flag
+interactive_mode: true
+meta_finding: 'A DECISION IS NOT FINISHED UNTIL THE PLACE THAT ASKED FOR IT SAYS SO. This was a quiet
+  week, with seven sessions on two days and nothing after that, and its main finding is about records
+  rather than work. Seven items that had been decided or completed still read as open, because each outcome
+  was written where it was made and not where the next reader would look. The other findings are mostly
+  about this ritual''s own counting: a window measured in the wrong time zone, a validator count that
+  missed two launches, and a prior figure published under the wrong label. Each returned a plausible number,
+  and each was found by comparing it with something already known.'
+findings:
+- id: p37-1
+  title: Settled decisions still read as open on the surfaces the next reader looks at
+  category: record-defect
+  evidence_count: 7
+  source_catchment: walking each open surface against the decisions already recorded elsewhere
+  recommendation: 'Seven items had been ruled on or carried out and still read as open: two triage candidates
+    whose closes were approved but never moved, two open rows describing finished work, and three of the
+    prior cycle''s proposals still marked pending after execution. Each decision was recorded where it
+    was made and not where the next reader looks. All seven were corrected. The practice adopted is to
+    update the surface that asked the question in the same edit that records the answer.'
+  status: executed
+  execution_target_week: '2026-12-22'
+  target_surface: triage file, state file and proposals file
+  detail_ref: retro artifact section 2
+- id: p37-2
+  title: The metrics script counts its window in universal time while the cycle is defined in local time
+  category: instrument-defect
+  evidence_count: 1
+  source_catchment: reconciling the per-session list against the window boundary
+  recommendation: The script admitted a session from the evening before the window opened, which belongs
+    to the prior cycle. It reported 10 missed of 71 graded turns where the local-time window gives 9 of
+    68, and 40 session starts where the window holds 35. The defect was already filed; this cycle adds
+    the measured effect on two more published figures. The figures here use the local-time window.
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: existing improvement-backlog item, measurement appended
+  detail_ref: retro artifact section 2
+- id: p37-3
+  title: The external-validator count misses launches that name the interpreter by its full path
+  category: instrument-defect
+  evidence_count: 2
+  source_catchment: holding a known review run against a published zero
+  recommendation: The script reported zero external-validator launches. Two were made in the window, both
+    naming the interpreter by absolute path, a form the matcher does not recognise. The corrected count
+    of 2 is published here and the matcher defect is filed. Whether earlier cycles were also under-counted
+    has not been measured.
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: improvement backlog, new item
+  detail_ref: retro artifact section 2
+- id: p37-4
+  title: A recovery tool was recorded as failing silently when it had always failed loudly
+  category: record-defect
+  evidence_count: 2
+  source_catchment: the learning agent's proposal, checked by running the tool
+  recommendation: One learning and one open row both said the tool exits successfully when it finds nothing.
+    Running it returns an error code, and its source has not changed since well before the claim was written.
+    Both records were corrected. A new rule was proposed and declined, because existing practice had already
+    caught the other two cases offered as evidence.
+  status: executed
+  execution_target_week: '2026-12-22'
+  target_surface: one learning and one open row, corrected in place
+  detail_ref: retro artifact section 2
+- id: p37-5
+  title: Automated checks were first to catch 1 of 43 captured learnings
+  category: measurement
+  evidence_count: 43
+  source_catchment: the provenance field on every in-window learning
+  recommendation: Self-review caught 19, external sources 12, contradiction with a known fact 11, and
+    an automated gate 1. The window is small, with two active days, so this is a reading and not a trend.
+    The prior cycle credited gates with 49 of 273.
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: next cycle, same measurement
+  detail_ref: retro artifact section 3
+- id: p37-6
+  title: The guard on delegated-agent returns logged 28 errors and the cause is not known
+  category: enforcement-gap
+  evidence_count: 28
+  source_catchment: the hook fire-rate audit
+  recommendation: The errors were counted and not diagnosed. An existing backlog item is the closest lead.
+    Until the cause is found, a quiet result from this guard should not be read as a clean one.
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: existing improvement-backlog item
+  detail_ref: retro artifact section 4
+- id: p37-7
+  title: Repeat counts for a rule come out low because the same rule is cited under different spellings
+  category: measurement-gap
+  evidence_count: 14
+  source_catchment: counting citations as written and again after normalising them
+  recommendation: 'One rule counts 7 as written and 14 once its spellings are merged. A write-time matcher
+    was considered and declined by the operator: the read-side remedy, publishing both counts and acting
+    on the higher, worked this cycle and needs no new code. The deferred decision is closed.'
+  status: executed
+  execution_target_week: '2026-12-22'
+  target_surface: improvement backlog, item closed
+  detail_ref: retro artifact section 3
+- id: p37-8
+  title: The prior cycle published a count under the wrong label
+  category: measurement-defect
+  evidence_count: 1
+  source_catchment: explaining a difference of seven before publishing a new figure
+  recommendation: The prior record gave 123 as the number of dated headings in the proposals file. That
+    is the number of all headings; 116 of them are dated. The figure was right and its description was
+    wrong. The same record also reports three quality traces sampled in one field and says none were sampled
+    in a note. Both are named here and the earlier record is left as published.
+  status: executed
+  execution_target_week: '2026-12-22'
+  target_surface: this record, with the basis stated
+  detail_ref: retro artifact section 2
+proposal_backlog:
+  authored_this_cycle: 3
+  deferred_this_cycle: 0
+  notes: 'Three proposals were authored after the window closed, as this cycle''s own ritual step, and
+    the operator ruled on all three: one accepted and carried out, one accepted as a backlog item, one
+    modified and carried out. Four further patterns were held back by the learning agent because existing
+    rules or rows cover them.'
+hook_health:
+  silent_hooks_observed: 0
+  absent_hooks_observed: 0
+  audit_instrument_defects_found: 1
+  enforcement_flips_verified_this_cycle: 0
+  notes: 'One hook was flagged silent although its own log shows it ran at all 35 session starts, so the
+    defect is in the audit and the confirmed silent count is zero. Error rates are separate: the delegated-return
+    guard logged 28 errors, cause unknown, and the insight-capture hook logged 3.'
+discipline_metrics:
+  ritual_steps_defined: 17
+  ritual_steps_completed: 15
+  monthly_subritual_due: false
+  monthly_subritual_completed: false
+  quality_gate_traces_sampled: 3
+  quality_gate_traces_passing: 3
+  response_marker_graded_turns: 68
+  response_marker_missed_turns: 9
+  response_marker_miss_rate: 0.13
+  response_marker_blocking_fires: null
+  response_marker_measured_at: '2026-12-22'
+  response_marker_note: 'Per-turn unit over the local-time window: 9 missed of 68 graded turns across
+    7 sessions, against 33 of 302 (0.11) in the prior cycle. The script''s own figure, 10 of 71, includes
+    a session from before the window and is not used. Blocking fires are left unknown because the log
+    counts fires and not blocks.'
+  notes: 'Two of the seventeen steps are not counted as complete. Propagation is one: at least two promotions
+    remain owed. Candidate triage is the other: every candidate was triaged, but one of its three search
+    surfaces was only partly checked. The step that folds promoted entries ran and found none eligible.
+    One of the three sampled traces passed while over-stating its graded turns, 13 where 11 is correct.
+    The monthly sub-ritual was not due, a retrospective having already run this calendar month.'
+latency_observations:
+  source: .claude/session-start-latency.log
+  window_session_count: 35
+  median_first_tool_latency_sec: 46
+  p95_first_tool_latency_sec: 1527
+  max_first_tool_latency_sec: 2250
+  threshold_violations: 9
+fam_dispatch_distribution:
+  learning_agent: 0
+  adversarial_reviewer: 0
+  consultant: 0
+  external_validator: 2
+  notes: Counted from session transcripts at the governance root only, so sessions in other roots are
+    outside this count. The learning agent's run for this cycle took place on 2026-12-22, after the window,
+    and is not counted. An adversarial audit committed inside the window was run on the day before it
+    opened. The validator count is launch attempts, corrected by hand from a scripted zero.
+defect_ledger:
+  open_total: 245
+  live: 242
+  parked: 3
+  age_under_7d: 3
+  age_7_to_29d: 97
+  age_30d_plus: 145
+  age_undated: 0
+  median_age_days: 42
+  max_age_days: 148
+  measured_at: '2026-12-20'
+  measured_from: the state file as committed at the last in-window commit, read through the startup card's
+    own row extractor; ages are taken at the window's last day
+  notes: Of the 242 live rows, 44 wait on an operator decision. Up from 239 at the prior cycle. The two
+    rows this retrospective closed afterwards are not reflected.
+improvement_backlog:
+  total: 454
+  open: 220
+  done: 222
+  parked: 12
+  open_ready: 164
+  open_decision_gated: 56
+  open_upstream_blocked: null
+  notes: As committed at the last in-window commit. Totals are unchanged from the prior cycle; one open
+    item gained a gate. The split counts open rows without and with gate text, the same unit as the prior
+    cycle. Two items filed and one closed by this retrospective fall after the window and are not reflected.
+enforcement_coverage:
+  arms_built: 21
+  arms_armed: 13
+  arms_with_written_exit_criteria: null
+  arms_with_falsifiable_exit: null
+  arms_declared_permanent: null
+  checks_enumerated: 17
+  checks_with_written_exit_criteria: null
+  checks_unit: distinct stop-gate numbered check labels
+  checks_unit_note: Seventeen labels, 0 through 15 plus one lettered sub-label, the same count as the
+    prior cycle.
+  arms_unit: distinct validator scripts present in the governance script directory
+  arms_unit_note: The armed count is the 13 scripts seen emitting a verdict during this retrospective's
+    own commit on 2026-12-22. It is a reading of the enforcement layer on that date and not of activity
+    in the window. The prior cycle observed 12 by the same method; which one is new was not established.
+  measured_at: '2026-12-22'
+  measured_from: the governance script directory for the built count and the stop gate's check labels
+    for the check count, and one observed commit for the armed count
+  notes: Exit criteria were not measured this cycle and are unknown rather than zero.
+instrument_liveness:
+  silent_failures_observed: 6
+  caught_by_control: 0
+  caught_by_review: 1
+  caught_by_contradiction: 5
+  notes: 'Classified by hand. Caught by contradiction: the time-zone window, the missed validator launches,
+    the hook wrongly flagged silent, the over-stated turn count in one trace, and the prior cycle''s mislabelled
+    heading count. Caught by review: the false record about the recovery tool.'
+detection_provenance:
+  relation_to_detection_source_distribution: Same question, different population. This block grades this
+    retrospective's own findings; the distribution block grades every learning captured in the window.
+  caught_by_control: 1
+  caught_by_operator: 0
+  caught_by_accident: 0
+  instrumented_from: p18
+  status: measured
+  notes: The control is the triage walk, which found the settled items still reading as open. The other
+    findings came from review, measurement or contradiction, which this block has no bucket for, so its
+    counts do not sum to the finding count.
+detection_source_distribution:
+  source: the learning-capture provenance field across every learnings file at or below the workspace
+    root
+  learnings_files_scanned: 20
+  entries_in_window: 43
+  entries_since_ship: 43
+  entries_pre_design: 0
+  entries_annotated: 43
+  entries_since_ship_annotated: 43
+  annotation_coverage: 1.0
+  annotation_coverage_basis: entries_since_ship
+  gate: 1
+  deputy: 0
+  external: 12
+  self: 19
+  rosie: 0
+  contradiction: 11
+  nothing: 0
+  notes: The seven buckets sum to 43 and coverage is complete. The nothing bucket reads zero again, a
+    known gap in the capture guidance that is already on an open row.

@@ -1,6 +1,6 @@
 # CHANGELOG — Rozzzsie
 
-**Eleven retrospective cycles, chosen for distinct failure shapes rather than for recency.**
+**Twelve retrospective cycles, chosen for distinct failure shapes rather than for recency.**
 This file is a reading surface, and it is curated rather than complete. Every cycle the
 retrospective has ever run has a published record in [`retros/`](retros/) — see
 *The full cycle record* below for what is not reproduced here and where to find it.
@@ -12,6 +12,8 @@ made it rather than applied backwards over the entry that was wrong.
 Below the cycles: the release notes for the OS and protocol series.
 
 ---
+
+[2026-12-22] | P10 retro #37 + dashboard v3.26 — Weekly retrospective, window 2026-12-14 → 2026-12-20, eight findings; the monthly housekeeping sub-ritual was not due. A quiet week: seven sessions, all on the first two days. **The headline is that seven items already decided or finished still read as open**, because each outcome was recorded where it was made and not where the next reader looks. All seven were corrected. Two figures from the metrics script were wrong and were replaced by hand: it counts its window in universal time, which pulled in a session from the prior cycle, and it reported zero external-validator launches where there were two. The prior cycle's count of 123 dated proposal headings was the count of all headings; 116 are dated. The delegated-return guard logged 28 errors and the cause is not yet known. The ritual dial reads 15 of 17: two promotions remain owed, and one triage search was only partly done.
 
 [2026-12-13] | P10 retro #36 + dashboard v3.25 — Weekly retrospective, window 2026-12-07 → 2026-12-13, ten findings; the monthly housekeeping sub-ritual was not due, a retrospective having already run this calendar month, and the flag that says so cannot distinguish a cycle that ran the pass from one that skipped it, because its only input is the published date. **Four of the ritual's seventeen steps had not run when the cycle reached its publication step, and they were found only because computing the completion dial requires enumerating the steps to divide by.** The dial reads 17 of 17 and is the first full dial the ritual has published — but a 17 reached by auditing yourself at the last step is not the same artifact as a 17 reached in order, and the three cycles before this each published 16 with propagation as the standing deduction. The four were the trace sample audit, the response-marker compliance count, the enforcement-flip review walk and the consultant-health audit: all four produce numbers nobody was waiting for, which is why nothing missed them. The quality dial reads 3 of 3 and is a change of method rather than an improvement, three traces read for evidence quality where the prior cycle graded every record in the window for structure alone. **The headline is that both instrument failures inside that trace audit returned plausible numbers rather than errors, and both were caught by contradiction and not by any check.** One was a verdict matcher derived from one artifact's notation and run against another's, which returned zero against a file that visibly contained eleven verdicts; the other was a bracketed tag read as a character class by a default regex dialect, which matched prose instead of the thirteen receipts it was counting. A plausible non-zero is its own positive control, so no tripwire keyed on an empty result can fire on either. The enforcement-flip step turned out to have had nothing to walk for four and a half months while its basis text still described the decision as open, and the consultant-health audit found five dispatches with no receipt for any of them, the surrounding records proving the consultations happened and only the receipt discipline having lapsed. An external review of this cycle's own code changes returned four findings on work minutes old, two of them defects in text that had already been read and approved — one of which prescribed, as a recovery step, a commit that the very gate it documents exists to block.
 
@@ -54,7 +56,7 @@ only trace.
 
 ## The full cycle record
 
-Nine cycles are reproduced above. The retrospective has run more than thirty, and **every
+Twelve cycles are reproduced above. The retrospective has run more than thirty, and **every
 one of them has a published machine-readable record** in [`retros/`](retros/) — one sidecar
 per cycle, named `<date>-p<N>.yaml`, each carrying that cycle's findings as structured
 fields rather than prose. The dashboard renders them, and its trend lines are computed

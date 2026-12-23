@@ -14,6 +14,14 @@ Industry harness dashboards (LangSmith, Langfuse, DashChat) surface telemetry �
 
 ## Release notes
 
+### v3.26 — 2026-12-22 (decided items that still read as open)
+
+- **Renders `retros/2026-12-22-p37.yaml` by default.** Eight findings, each with a status. The only code changes are the version and the default sidecar path.
+- **The window is 2026-12-14 to 2026-12-20, fixed by the operator.** The retrospective ran two days late, and activity from 2026-12-21 onward is excluded. Open-row and backlog counts are read from the last commit inside the window. The count of armed checks is the one exception: it was observed on 2026-12-22 and says so.
+- **It was a quiet week.** Seven sessions on two days, 43 learnings against 273 in the prior cycle. Read rates with that in mind: the missed-marker rate of 0.13 is 9 turns of 68.
+- **The ritual dial reads 15 of 17.** Propagation is incomplete because two promotions remain owed. Candidate triage is not counted because one of its three search surfaces was only partly checked.
+- **Two published figures were corrected by hand.** The metrics script counts its window in universal time and misses one form of validator launch. Both defects are filed.
+
 ### v3.25 — 2026-12-13 (a dial that read its own denominator and sent the ritual back to work)
 
 - **Renders `retros/2026-12-13-p36.yaml` by default.** Ten findings, each with a status. The only code changes are the version and the default sidecar path.
