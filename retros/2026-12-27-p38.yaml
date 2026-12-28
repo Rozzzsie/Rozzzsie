@@ -1,0 +1,316 @@
+retro_id: p38
+retro_date: '2026-12-27'
+prior_retro: p37
+schema_version: '1.1'
+window_start: '2026-12-21'
+window_end: '2026-12-27'
+trigger_source: operator instruction (weekly Sunday cadence; test of full ritual on a new CLI harness)
+interactive_mode: 'True'
+meta_finding: 'A REMEDY THAT LIVES ONLY IN PROSE GETS RE-LEARNED, WHILE THE MECHANISM IT DESCRIBES STAYS UNCHANGED.
+  A launcher signal rule written on one day failed again in a new session the next day because the launch code still
+  handed the shell disposition to its child. A config pin checked only managed model entries and still locked out
+  a normal model switch behind an opaque hash. Around that mechanism gap sat the same two instrument habits: audit
+  scripts returning plausible numbers until checked against known facts, and coverage labels saying more than their
+  counts measured. Inside this retrospective itself six quick counting scripts failed before publication and all
+  six were caught by controls, reviews or contradictions before any figure entered this sidecar.'
+findings:
+- id: p38-1
+  title: Private-session insight notes can still land in the shared capture buffer under a parent-directory header
+  category: enforcement-gap
+  evidence_count: 2
+  source_catchment: insights-buffer header audit plus learning-capture delta and hook code read
+  recommendation: One pre-rule card from a private session remains in the shared buffer under a parent folder header,
+    and session-level capture scope is not checked by either capture writer. Existing hash tombstones remove known
+    notes; an inflow-filter proposal was deferred. Decide whether to tombstone the remaining card.
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: insight capture hooks and shared notes buffer
+  detail_ref: retro artifact sections 5 and 7
+- id: p38-2
+  title: Background-shell SIGINT ignore disposition propagates into spawned agent children because pre-spawn setup
+    restores the mask only
+  category: enforcement-gap
+  evidence_count: 2
+  source_catchment: two same-week learning entries verified against launcher child-spawn code
+  recommendation: A foreground test-launch rule was promoted to the output checklist and shipped. Launcher child-spawn
+    code still resets only the signal mask before exec, so a parent shell that ignored Ctrl-C passes that disposition
+    to the child; the code fix was accepted by the operator for later build in the harness fix tracker (new fix
+    item) and was not built during the retro session.
+  status: approved-queued
+  execution_target_week: '2026-12-27'
+  target_surface: launcher child-spawn code and signal test suite
+  detail_ref: retro artifact sections 2, 6 and 7
+- id: p38-3
+  title: Launch settings pin reports only opaque hashes when an operator changes the default model in normal use
+  category: instrument-defect
+  evidence_count: 2
+  source_catchment: two dated learning entries (one explicitly marked as a repeat) verified against pin-check code
+  recommendation: Only automatically maintained model-list entries are excluded from a single settings hash, while
+    the refusal message names no changed key. A dual-hash fix separating the default model digest and naming the
+    diff on explicit operator declaration was accepted by the operator for later build in the harness fix tracker
+    (merged into an existing open fix entry), and was not built during the retro session.
+  status: approved-queued
+  execution_target_week: '2026-12-27'
+  target_surface: launcher settings-pin check and launcher argument parsing
+  detail_ref: retro artifact section 7
+- id: p38-4
+  title: Hook fire-rate audit flags healthy or partially out-of-scope hooks because its result-word sets are kept
+    by hand
+  category: instrument-defect
+  evidence_count: 5
+  source_catchment: 7-day hook fire-rate audit cross-checked against raw firelog records
+  recommendation: 'Five hooks were flagged silent and one also error-rate. Zero were confirmed dead: one writes
+    exported/proof words absent from the fire set (known row), one had compaction skips moved to other plus mostly
+    below-trigger skips, and three helper/session hooks logged unmapped or refused outcomes on sessions without
+    a launch-ledger mapping. New tracking item filed for the unmapped-session hook scope; existing audit-vocabulary
+    item annotated.'
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: hook fire-rate audit action sets and session hook outcome labels
+  detail_ref: retro artifact hook-health section
+- id: p38-5
+  title: One sampled quality trace omitted a barless substantive turn from its checkpoint denominator, and ungraded
+    sessions report zero misses
+  category: measurement
+  evidence_count: 2
+  source_catchment: 17 trace blocks touched in window cross-checked against graded firelog records by trace timestamp
+  recommendation: All 17 trace blocks carry the checkpoint section and three sampled traces pass evidence and filename
+    checks. One trace counted only the three barred turns as graded (0 missed) where the firelog holds a fourth
+    substantive turn with two corrective fires and zero bar-present records. Several sessions graded by no hook
+    reported zero missed on open turn counts. Per-turn pass rate was 10 missed of 94 local graded turns (9 of 90
+    by the script).
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: checkpoint trace basis and hook coverage of non-CC sessions
+  detail_ref: retro artifact checkpoint-bar section
+- id: p38-6
+  title: Startup full-read confirmations pair a final-page count with page-1 detail, and one session explicitly
+    under-read
+  category: measurement-gap
+  evidence_count: 3
+  source_catchment: transcript-corpus scan across 11 desktop transcripts and 34 agentic-CLI wire files
+  recommendation: 'Zero verified confirmations paired a page-count pair with content that exists only on page 2:
+    two named a second page and then cited page-1 content, and one desktop confirmation cited another unit. One
+    session explicitly reported reading lines 1 to 200 of 589 and not paginating. Corpus reported beside count,
+    as required.'
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: startup pagination confirmation discipline
+  detail_ref: retro artifact session-log section
+- id: p38-7
+  title: Repeat-count tally splits one rule across spellings, hiding eligibility for rule review
+  category: measurement
+  evidence_count: 380
+  source_catchment: whole-store instance-of tally with stated three-part normalisation
+  recommendation: Across 380 annotations the raw count gives 322 distinct strings and the stated normalisation 303.
+    Thirteen normalised values reach 3 or more on the higher figure; one rule reads 7 and 7 raw and 14 merged. Rules
+    at three or more are routed to step 8 as build-mechanism, reword-trigger or hold questions. Prior publication
+    of both counts retained by operator ruling.
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: recurrence-count reporting and rule-effectiveness review
+  detail_ref: retro artifact section 3
+- id: p38-8
+  title: Routing quality read flags 17 silent non-seeds, all in the root workspace
+  category: measurement
+  evidence_count: 17
+  source_catchment: scripted routing census over 40 originals and 13 arrivals in window
+  recommendation: 'Of 24 none-with-candidates entries, 17 lacked a stated routing line (exit code 1 finding); all
+    17 sit in the root file. Many judged unrelated workspaces out on fit for harness- or private-context lessons
+    without writing the owed reason line. Reward is cumulative: 635 arrivals, 14 promoted, 0 cited; 0 of 13 in-window
+    arrivals verifiably acted on yet in destination rules or deliverables.'
+  status: carried-open
+  execution_target_week: '2026-12-27'
+  target_surface: P7 routing receipt discipline and weekly census read
+  detail_ref: retro artifact section 3
+- id: p38-9
+  title: Six quick audit scripts failed silently before publishing; none reached published figures
+  category: measurement-defect
+  evidence_count: 6
+  source_catchment: in-cycle contradiction and positive-control checks on ad-hoc audit scripts
+  recommendation: Two were caught by positive controls (zero counts against known-nonempty inputs), one by re-reading
+    parser specs (positional candidate index after relocations), and three by contradiction against known counts
+    (first-fence-only trace parse, wrong nested flag key, truthy string none). All six corrected and re-run with
+    non-empty positive controls before sidecar figures were taken.
+  status: executed
+  execution_target_week: '2026-12-27'
+  target_surface: in-cycle audit scripts and verification habit
+  detail_ref: retro artifact sections 2 and 6
+- id: p38-10
+  title: Prior-cycle coverage and release metadata figures did not reproduce from the artifacts
+  category: record-defect
+  evidence_count: 4
+  source_catchment: re-running prior-cycle count predicates at its last in-window commit
+  recommendation: 'Prior metadata figures did not reproduce: validator scripts built read 21 against 20 direct files
+    at both commits, stop-gate check labels read 17 omitting sub-label 0.4 against 18 headers, and public README/context
+    text lines lagged code versions. Sidecar publishes re-measured 20 built and 18 check labels. Armed count now
+    uses the prior cycle one-commit verdict method (11 scripts emitted a check report line on a 5-file staged set
+    of this cycle); that ratio is still NOT comparable as a trend with prior 13 armed because staged file types
+    decide which conditional validators run and built base is 20 vs prior 21.'
+  status: executed
+  execution_target_week: '2026-12-27'
+  target_surface: public dashboard metadata and coverage sidecar block
+  detail_ref: retro artifact sections 2 and 9
+proposal_backlog:
+  authored_this_cycle: 3
+  deferred_this_cycle: 1
+  notes: 'The learning agent authored 3 proposals and set 2 more above-threshold patterns aside for budget. Operator
+    ruled on all three: 1 deferred; 2 accepted for later build in the target-harness fix tracker and explicitly
+    NOT built in this session (one new fix entry, one merged into an existing open fix entry to avoid a duplicate
+    producer); 0 built or executed in-cycle. All three code premises were re-verified at source by the main loop
+    before filing.'
+hook_health:
+  silent_hooks_observed: 0
+  absent_hooks_observed: 0
+  audit_instrument_defects_found: 3
+  enforcement_flips_verified_this_cycle: 0
+  notes: '7-day audit exited 1 with 5 silent flags and 1 error-rate flag (87.0%, 80 of 92). Raw records showed 0
+    confirmed silent and 0 absent hooks. Error-rate flag on helper handoff hook is driven by 40 no-ledger and 40
+    unmapped error rows on sessions without launch-ledger mapping (12 passes recorded on mapped ones; hook fails
+    open by design). Three audit-instrument defects: hand-kept action vocabulary flagging export/proof actions,
+    non-trigger no-ops plus compaction-noise rows depressing fire rate, and unmapped/refused labels falling into
+    other.'
+discipline_metrics:
+  ritual_steps_defined: 17
+  ritual_steps_completed: 16
+  monthly_subritual_due: false
+  monthly_subritual_completed: false
+  quality_gate_traces_sampled: 3
+  quality_gate_traces_passing: 3
+  response_marker_graded_turns: 94
+  response_marker_missed_turns: 10
+  response_marker_miss_rate: 0.11
+  response_marker_blocking_fires: null
+  response_marker_measured_at: '2026-12-27'
+  response_marker_note: 'Local machine-clock window 2026-12-21 to 2026-12-27, per-turn unit deduplicated on (session,
+    prior_turn_chars) over substantive records, missed = no fire with bar present: 10 missed of 94 across 10 sessions
+    (0.1064), same predicate that reproduces prior cycle 9 of 68. Script tally printed 9 of 90 (0.10) on its own
+    window. Rolling-7-day hook audit cell read 83 of 93 graded turns passing (graded share 93 of 148 = 62.8%); prior
+    cycle recorded no graded share for comparison. Sampled trace count 3 of 3 grades evidence and real filenames
+    only; checkpoint-section caveat is finding p38-5.'
+  intent_confirmation_skip_rate: 0.0
+  notes: '16 of 17 LABELS counted at the 9(c) measurement: label 4 (propagation) NOT counted because earlier ledgered
+    promotions remain owed. Label 9 is counted on the v1.4.0 basis with 9(d) push still ahead at the measurement
+    instant; if 9(d) fails to land or publication does not complete, mandatory revert sets this value back to null
+    and commits the revert. Labels 6.5 and 7.5 ran with disclosed substitutions/departures (read-only learning agent
+    with main loop persisting proposals; root band header unedited under the known preamble budget constraint, provenance
+    in stubs and change log).'
+latency_observations:
+  source: .claude/session-start-latency.log
+  window_session_count: 66
+  median_first_tool_latency_sec: 16.0
+  p95_first_tool_latency_sec: 260
+  max_first_tool_latency_sec: 2885
+  threshold_violations: 5
+fam_dispatch_distribution:
+  learning_agent: 2
+  adversarial_reviewer: 0
+  consultant: 0
+  external_validator: 15
+  notes: 'Two learning-agent consultations fall inside window 12-21..12-27: the prior cycle learning agent on 12-22
+    and this cycle on 12-27. The tally script reported 1 because it reads only desktop-agent transcripts and cannot
+    see the agent dispatch made from the new CLI harness. Validator count 15 is persisted cross-model review return
+    files dated inside the window; the script reported 11 launch attempts (known path-matcher gap plus non-desktop
+    launches outside its transcript root). Session-log carried 15 review-tag lines: 7 explicit skip dispositions
+    and 8 lines summarising completed multi-round reviews. Adversarial-auditor and consultant dispatches in window:
+    0 each.'
+defect_ledger:
+  open_total: 237
+  live: 234
+  parked: 3
+  age_under_7d: 3
+  age_7_to_29d: 59
+  age_30d_plus: 175
+  age_undated: 0
+  median_age_days: 49
+  max_age_days: 155
+  measured_at: '2026-12-27'
+  measured_from: the state file as committed at the last in-window commit (398cad207), read through the startup
+    card row extractor; ages taken at 2026-12-27
+  notes: Of 234 live published rows, 42 carry decision-gated tags (42 decision-gated rows included in live). Total
+    down 8 from 245 at the prior cycle boundary. Ages computed over all 245/237 published rows including parked
+    rows, matching the prior-cycle predicate which reproduced 3/97/145, median 42, max 148 exactly.
+improvement_backlog:
+  total: 459
+  open: 223
+  done: 224
+  parked: 12
+  open_ready: 167
+  open_decision_gated: 56
+  open_upstream_blocked: null
+  notes: As committed at last in-window commit 398cad207. Non-decision-gated count (167) follows the prior-cycle
+    predicate (166 ready plus 1 upstream-blocked under the classifier), so open_ready keeps its prior meaning while
+    one upstream-blocked row is folded inside it and the upstream-blocked key stays null. Total 459 + 1 new item
+    filed by this retro after that commit = 460 on disk now (open 224 on disk now).
+enforcement_coverage:
+  arms_built: 20
+  arms_armed: 11
+  arms_with_written_exit_criteria: null
+  arms_with_falsifiable_exit: null
+  arms_declared_permanent: null
+  checks_enumerated: 18
+  checks_with_written_exit_criteria: null
+  checks_unit: distinct stop-gate numbered check labels in section-header comments
+  checks_unit_note: '18 labels measured: integers 0 through 15 (16 labels) plus sub-labels 0.4 and 7b. Prior cycle
+    published 17 under a note listing integers plus one lettered sub-label, omitting 0.4.'
+  arms_unit: direct child validate-*.py scripts in the governance script directory (built) and those seen emitting
+    a check report line on one observed commit (armed)
+  arms_unit_note: 'arms_armed uses the prior cycle method: validator scripts seen emitting a check report line in
+    one of this retrospective own pre-commit runs (measured on a 5-file private review-commit staged set: 12 validate-*.py
+    scripts invoked, 11 emitted output lines, 1 exited 0 with no output). Prior cycle reported 13 under the same
+    one-commit observation method; still NOT comparable as a trend with 13 because pre-commit gates which validators
+    run by staged file types (this commit staged no LEARNINGS or checklist trigger files, so those conditional checks
+    did not run), and arms_built re-measured at 20 against the prior published 21.'
+  measured_at: '2026-12-27'
+  measured_from: 'direct-child tracked filenames in _config/scripts for built count (20); instrumented pre-commit
+    wrapper run on one of this cycle own staged commit trees for armed count; stop-gate # --- Check headers for
+    check labels (18)'
+  notes: Exit-criteria fields left null (unknown, not zero). Armed/built ratio on the dashboard combines an input-set-dependent
+    one-commit observation numerator with a directory built count, so the ratio is descriptive of the observed commit,
+    not a cross-cycle coverage trend. checks_enumerated 18 is re-measured from 18 section-header labels including
+    0.4 and 7b.
+instrument_liveness:
+  silent_failures_observed: 6
+  caught_by_control: 2
+  caught_by_review: 1
+  caught_by_contradiction: 3
+  notes: 'Six in-cycle quick scripts returned plausible wrong answers before publishing. Caught by control (2):
+    heading parser excluding parenthetical timestamps returned 0 window learnings against visible 12-25 entries;
+    wrong wire event type returned 0 assistant texts when own wire known non-empty. Caught by review (1): positional
+    candidate index mapped matchers to wrong candidates after two relocations; re-mapped by original title blocks.
+    Caught by contradiction (3): first-fence-only parse gave 1 session across 55 trace commits; wrong nested flag
+    path gave all null flags against known pass rates; truthy string status filter gave 0 undecided against the
+    tool own printed 11 undecided. All corrected before publication.'
+detection_provenance:
+  relation_to_detection_source_distribution: Same question, different population. This block grades this retrospective
+    own 10 findings; the distribution block grades all 53 learning entries captured in the window.
+  caught_by_control: 2
+  caught_by_operator: 0
+  caught_by_accident: 0
+  instrumented_from: p18
+  status: measured
+  notes: 'Findings mapped to this block three buckets: control = 2 (trace firelog cross-check and routing census
+    script: p38-5 and p38-8), operator = 0, accident = 0. The other 8 findings (p38-1, p38-2, p38-3, p38-4, p38-6,
+    p38-7, p38-9 and p38-10, where p38-9 itself records six self-caught instrument checks) were surfaced by code
+    reading, audit sweeps, snippet reads or contradiction checks outside this block''s three buckets, so counts
+    do not sum to 10.'
+detection_source_distribution:
+  source: the learning-capture provenance field across every learnings file at or below the workspace root
+  learnings_files_scanned: 20
+  entries_in_window: 53
+  entries_since_ship: 53
+  entries_pre_design: 0
+  entries_annotated: 53
+  entries_since_ship_annotated: 53
+  annotation_coverage: 1.0
+  annotation_coverage_basis: entries_since_ship
+  gate: 1
+  deputy: 0
+  external: 29
+  self: 18
+  rosie: 5
+  contradiction: 0
+  nothing: 0
+  notes: 'Seven buckets sum to 53 exactly over 20 registry learning files and coverage is 1.0. External 29 breaks
+    down as 18 article-derived, 10 weekly-digest and 1 external reviewer. Miss bucket nothing is 0 in this window:
+    window result only, not a parser defect (the three historical occurrences sit outside window live files).'
